@@ -76,25 +76,25 @@
 
 [P039] 6. ACUX Persona Profiling – Traditionalist Walk-Through
 
-[P040] User profiling grounded in cultural personas is essential for enhancing recommendation accuracy and emotional relevance within cultural heritage systems. The ACUX typology offers a detailed set of personas reflecting distinct cultural orientations, motivations, and preferences. Among these, the Traditionalist persona exemplifies a visitor archetype deeply connected to local customs, values authentic cultural immersion, and prefers experiences away from mainstream tourist paths (Konstantakis et al., 2022).
+[P040] User profiling grounded in cultural personas provides a structured foundation for enhancing recommendation relevance and emotional resonance within cultural heritage systems. The ACUX typology offers a detailed set of personas reflecting distinct cultural orientations, motivations, and preferences. Among these, the Traditionalist persona exemplifies a visitor archetype connected to local customs, valuing authentic cultural immersion and experiences away from mainstream tourist paths (Konstantakis et al. 2022).
 
-[P041] Profiling a Traditionalist involves capturing variables such as preference for local cuisine, language engagement, avoidance of overtly commercialized routes, and interest in heritage preservation. This persona’s feedback can directly inform CCIM algorithms, enabling refinements that emphasize content with cultural depth, historical authenticity, and community connections. For example, recommendations may prioritize lesser-known heritage sites, traditional festivals, or local storytelling events that resonate emotionally with the Traditionalist’s values.
+[P041] Profiling a Traditionalist involves capturing variables such as preference for local cuisine, language engagement, avoidance of overtly commercialized routes, and interest in heritage preservation. Within CCIM, this persona's ongoing UX feedback is designed to inform dynamic recommendation refinements that emphasize cultural depth, historical authenticity, and community connections. For example, recommendations may prioritize lesser-known heritage sites, traditional festivals, or local storytelling events aligned with the Traditionalist's values.
 
-[P042] Empirical studies in heritage contexts corroborate the value of such persona-based profiling. Measuring visitors’ cognitive and emotional responses through questionnaires or physiological metrics validates how closely the Traditionalist’s experiential expectations align with system-generated recommendations (Garzón-Paredes & Royo-Vela, 2023). Thus, the Traditionalist walk-through demonstrates the practical synthesis of cultural profiling with intelligent matching to create personalized heritage experiences that are meaningful and memorable. This extends prior typologies by incorporating multi-profile harmonization, allowing visitors to match multiple personas dynamically (Konstantakis et al., 2022).
+[P042] Empirical heritage research underscores the value of capturing visitors' cognitive and emotional appraisals in-situ across multiple visit stages using questionnaires and physiological metrics (Royo Vela and Garzón Paredes 2023). Building on ACUX's multi-profile classification—which allows visitors to hold weighted affinities across multiple cultural personas rather than a single static label (Konstantakis et al. 2022)—the Traditionalist walk-through illustrates how CCIM couples persona profiling with an iterative UX feedback loop to refine heritage recommendations dynamically (Figure 1).
 
 [P043] Figure 1 - Profiling to Matching Process (Descriptive: Variables → ACUX Matching → Feedback Loop → Refined Recommendations)
 
-[P044] 7. Integrating UEQ-S and Micro-Diary Studies for Holistic, Low-Burden User Experience Evaluation
+[P044] 7. Integrating UEQ-S and Micro-Diary Evaluation
 
-[P045] User experience evaluation in cultural heritage contexts encounters challenges from limited attention spans and dynamic environments (Mark, 2023). To address these, a mixed-methods framework integrates the User Experience Questionnaire–Short (UEQ-S) and Micro-Diary studies, combining quantitative efficiency with qualitative depth. The UEQ-S, derived from the full UEQ, enables fast assessments via 8 items in pragmatic and hedonic scales, offering high validity and reliability ((Schrepp, Hinderks & Thomaschewski, 2017). Administration takes under two minutes, ideal for heritage settings where fatigue reduces data quality; evidence highlights the need for brief tools over lengthy ones (Hinderks et al., 2019).
+[P045] Heritage UX evaluation operates in dynamic, distraction-rich settings where situated visitor fatigue parallels the self-interruption documented in digital workplaces (Dabbish, Mark and González 2011). To balance analytical rigor with low respondent burden, CCIM pairs the User Experience Questionnaire–Short (UEQ-S) with brief reflective micro-diaries. Derived from the 26-item UEQ, the eight-item UEQ-S evaluates pragmatic and hedonic quality across two meta-dimensions rather than six granular sub-scales, trading fine-grained diagnostic detail for rapid administration in time-constrained heritage visits (Schrepp, Hinderks and Thomaschewski 2017).
 
-[P046] Complementing UEQ-S, Micro-Diary studies capture brief qualitative responses post-experience, revealing temporal nuances like emotional fluctuations inaccessible to surveys (Bolger et al., 2003). Low-load prompts—e.g., “What was on your mind before the visit?” or “Describe a memorable moment”—elicit feedback without burden, with timed notifications boosting rates (Spillers, 2023; Travis & Hodgson, 2023).Triangulating Micro-Diary data with UEQ-S deepens insights; diaries explain scores, identifying pain points for better interpretability (User Interviews, 2024). Analysis uses thematic coding, aided by multimedia tools for richer data. This synergy combats fatigue, delivering robust, ecologically valid results in complex settings (Travis & Hodgson, 2023). UEQ-S's structure ensures minimal effort and outperforms longer scales in pressured contexts, scaling for mixed-method pipelines (Schrepp et al., 2017).
+[P046] Complementing UEQ-S, reflective micro-diaries capture brief qualitative entries across pre-visit, post-visit, and delayed phases, surfacing temporal and affective nuances with reduced retrospection bias compared with summative surveys (Bolger, Davis and Rafaeli 2003). Lightweight prompts—e.g., "What was on your mind before the visit?" or "Describe a memorable moment"—draw on mobile experience sampling principles for active in-situ prompting while pacing notifications to limit burden and attrition, distinguishing CCIM's three-point diary from intensive daily sampling (van Berkel, Ferreira and Kostakos 2017). Triangulating thematically coded entries with UEQ-S scores contextualizes pragmatic–hedonic ratings under time constraints, leaving real-world validity open for future empirical testing.
 
-[P047] In agile approaches for evolving needs, UEQ-S fits sprints for frequent assessments, triangulated with diaries to refine personas (Bolger et al., 2003; Konstantakis et al., 2022). This enhances validity per HCI practices, enabling rapid decisions and inclusive designs (Travis & Hodgson, 2023; Garzón-Paredes & Royo-Vela, 2023). Novelty stems from feedback loops outperforming static methods.
+[P047] Within iterative heritage UX workflows, pairing rapid UEQ-S screening with brief micro-diaries supports persona refinement across consecutive evaluation cycles, bridging static post-hoc surveys and intrusive continuous tracking. Table 2 maps the eight UEQ-S items onto illustrative cultural UX dimensions.
 
-[P048] Table 2 -  UEQ-S Items and Examples in Cultural UX
+[P048] Table 2 - UEQ-S Items and Examples in Cultural UX (adapted from Schrepp, Hinderks and Thomaschewski 2017).
 
-[P049] The UEQ-S and Micro-Diary toolkit tailors to heritage UX, capturing satisfaction alongside cultural resonance and engagement, innovating by better handling attention limits (Mark, 2023).
+[P049] Together, UEQ-S and reflective micro-diaries capture pragmatic–hedonic ratings alongside culturally situated visitor reflections while respecting visitors' finite attentional resources.
 
 [P050] 8. Proposed Framework for User Experience Evaluation in Cultural Heritage and Tourism
 
@@ -193,9 +193,8 @@
 
 ## Table 2
 
-| UEQ-S Item | Scale | Context-Aware with Personas |
+| UEQ-S Item | Scale | Example in Cultural UX |
 | --- | --- | --- |
-|  |  |  |
 | Obstructive - Supportive | Pragmatic | Ease of navigating site map |
 | Complicated - Easy | Pragmatic | Simplicity of AR interface |
 | Inefficient - Efficient | Pragmatic | Speed of recommendations |
@@ -203,4 +202,4 @@
 | Boring - Exciting | Hedonic | Engagement with stories |
 | Not interesting - Interesting | Hedonic | Relevance to persona |
 | Conventional - Inventive | Hedonic | Innovation in delivery |
-| Usual - Leading edge | Hedonic | Cutting - edge personalization |
+| Usual - Leading edge | Hedonic | Cutting-edge personalization |

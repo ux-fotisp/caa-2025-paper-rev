@@ -1,6 +1,6 @@
 # Baseline Manuscript Audit Report
 
-- **Source mirror:** `/tmp/tmppc49e5cg/candidate.md`
+- **Source mirror:** `/tmp/tmpe2gw0lsp/candidate.md`
 - **Source DOCX checked for strikethrough:** `inputs/original_submitted.docx`
 - **Total paragraphs indexed:** 91 (`[P001]`–`[P092]`)
 - **Total tables:** 2
@@ -9,8 +9,8 @@
 
 ## 1. Word Count Summary (JCAA Hard Cap: 5,000 words)
 
-- **Exact total word count (body + references + tables):** **4,546 words**
-- **Status vs. 5,000-word hard cap:** PASS (+454 words headroom)
+- **Exact total word count (body + references + tables):** **4,498 words**
+- **Status vs. 5,000-word hard cap:** PASS (+502 words headroom)
 - **Abstract word count (`[P007]`):** **198 words** (PASS vs. 300-word cap)
 
 | Section ID | Section | Paragraphs | Words |
@@ -23,23 +23,23 @@
 | `P021` | 3. Cultural User Experience (CUX) and User-Profiling Foundations | 7 | 522 |
 | `P028` | 4. User Personas and Context in Intelligent Matching | 6 | 338 |
 | `P034` | 5. Emotion Modelling: The Geneva Emotion Wheel as a Prospective Lens | 4 | 254 |
-| `P039` | 6. ACUX Persona Profiling – Traditionalist Walk-Through | 5 | 231 |
-| `P044` | 7. Integrating UEQ-S and Micro-Diary Studies for Holistic, Low-Burden User Experience Evaluation | 6 | 310 |
+| `P039` | 6. ACUX Persona Profiling – Traditionalist Walk-Through | 5 | 228 |
+| `P044` | 7. Integrating UEQ-S and Micro-Diary Evaluation | 6 | 265 |
 | `P050` | 8. Proposed Framework for User Experience Evaluation in Cultural Heritage and Tourism | 8 | 332 |
 | `P058` | 9. Applicability to Cultural Heritage and Tourism Settings, Future Prospects, Discussion and Conclusion | 2 | 402 |
 | `P060` | Conflict of interest disclosure | 2 | 29 |
 | `P062` | Funding | 2 | 14 |
 | `P064` | References | 29 | 883 |
 | Table | Table 1 (5 rows) | — | 39 |
-| Table | Table 2 (10 rows) | — | 60 |
-| **Total** | **Complete Manuscript** | **91** | **4546** |
+| Table | Table 2 (9 rows) | — | 60 |
+| **Total** | **Complete Manuscript** | **91** | **4498** |
 
 ---
 
 ## 2. Section Headings & Character Length Audit (JCAA Cap: < 75 characters)
 
 - **Total section headings detected:** 14
-- **Headings >= 75 characters (FAIL):** **3**
+- **Headings >= 75 characters (FAIL):** **2**
 - **Note:** In `inputs/original_submitted.docx`, all paragraphs use the `normal` style (headings are styled via manual bold/font size rather than Word Heading styles), so `extract_docx.py` did not prefix them with `#`.
 
 | ID | Heading | Full Length | Without Number | Status |
@@ -52,7 +52,7 @@
 | `[P028]` | 4. User Personas and Context in Intelligent Matching | 52 | 49 | OK |
 | `[P034]` | 5. Emotion Modelling: The Geneva Emotion Wheel as a Prospective Lens | 68 | 65 | OK |
 | `[P039]` | 6. ACUX Persona Profiling – Traditionalist Walk-Through | 55 | 52 | OK |
-| `[P044]` | 7. Integrating UEQ-S and Micro-Diary Studies for Holistic, Low-Burden User Experience Evaluation | 96 | 93 | **FLAG (>= 75)** |
+| `[P044]` | 7. Integrating UEQ-S and Micro-Diary Evaluation | 47 | 44 | OK |
 | `[P050]` | 8. Proposed Framework for User Experience Evaluation in Cultural Heritage and Tourism | 85 | 82 | **FLAG (>= 75)** |
 | `[P058]` | 9. Applicability to Cultural Heritage and Tourism Settings, Future Prospects, Discussion and Conclusion | 103 | 100 | **FLAG (>= 75)** |
 | `[P060]` | Conflict of interest disclosure | 31 | 31 | OK |
@@ -78,13 +78,9 @@
 - **Markdown mirror:** 0 struck-through spans (`~~` or Unicode strikethrough).
 
 ### 3.6 Table, Quantitative Target & Editorial Anomalies
-- **Table anomaly:** Table 2: contains completely empty spacer row(s) at row index [2].
-- **Table anomaly:** Table 2 header column 3 (`Context-Aware with Personas`) duplicates Table 1's column 3 header (likely copy-paste error; caption `[P048]` expects Cultural UX examples).
 - **Ungrounded quantitative target (`[P055]`):** `15%` in `...ecommendations increase UEQ-S scores by 15%; diaries reveal 20% more nuances than s...` (violates `GEMINI.md` guardrail; replace with directional Research Propositions).
 - **Ungrounded quantitative target (`[P055]`):** `20%` in `...ase UEQ-S scores by 15%; diaries reveal 20% more nuances than surveys alone....` (violates `GEMINI.md` guardrail; replace with directional Research Propositions).
 - **Ungrounded quantitative target (`[P059]`):** `15-30%` in `...varied contexts, testing hypotheses of 15-30% gains in metrics like UEQ-S scores and...` (violates `GEMINI.md` guardrail; replace with directional Research Propositions).
-- **Editorial/formatting (`[P045]`):** Double opening parenthesis `((`.
-- **Editorial/formatting (`[P046]`):** Missing space after period following parenthesis `).X`.
 - **Editorial/formatting (`[P053]`):** Stray space inside hyphenated `pre- visit`.
 - **Editorial/formatting (`[P061]`):** References `PCI rule` (Peer Community In) instead of JCAA policy.
 
@@ -92,34 +88,40 @@
 
 ## 4. In-Text Citations vs. Reference List Cross-Check
 
-- **Total in-text citation instances extracted:** 79
+- **Total in-text citation instances extracted:** 70
 - **Total entries in References section (`[P065]`–`[P092]`):** 28
-- **Missing from Reference list:** **6** unique works (14 in-text instances)
-- **Unused Reference list entries:** **8**
+- **Missing from Reference list:** **8** unique works (17 in-text instances)
+- **Unused Reference list entries:** **12**
 - **Author/et al. mismatches:** **3** instances
-- **Ambiguous citations (same first author + year, missing `a`/`b`):** **7** instances across 3 author-year groups
-- **APA `&` in-text citations (must convert to `and`):** **7** instances
-- **APA comma-before-year in-text citations (must remove comma for JCAA Harvard):** **33** instances
+- **Ambiguous citations (same first author + year, missing `a`/`b`):** **6** instances across 3 author-year groups
+- **APA `&` in-text citations (must convert to `and`):** **1** instances
+- **APA comma-before-year in-text citations (must remove comma for JCAA Harvard):** **16** instances
 - **Alphabetical ordering violations in Reference list:** **3**
 - **Reference entries with APA formatting (`&`, month in year, `Surname, I.`):** **2**
 
 ### 4.1 Citations Missing from the Reference List
 - **Casillo et al. (2023)** — cited in `[P014]`, `[P019]`, `[P024]`, `[P031]`, `[P032]` — **NOT FOUND in References**.
-- **Dabbish, Mark and González (2011)** — cited in `[P017]` — **NOT FOUND in References**.
-- **Hinderks et al. (2019)** — cited in `[P045]`, `[P053]` — **NOT FOUND in References**.
+- **Dabbish, Mark and González (2011)** — cited in `[P017]`, `[P045]` — **NOT FOUND in References**.
+- **Hinderks et al. (2019)** — cited in `[P053]` — **NOT FOUND in References**.
+- **Royo Vela and Garzón Paredes (2023)** — cited in `[P042]` — **NOT FOUND in References**.
 - **Scherer et al. (2013)** — cited in `[P011]`, `[P020]`, `[P035]` — **NOT FOUND in References**.
 - **Serafin et al. (2023)** — cited in `[P059]`, `[P059]` — **NOT FOUND in References**.
-- **van Berkel, Ferreira and Kostakos (2017)** — cited in `[P020]` — **NOT FOUND in References**.
+- **adapted from Schrepp, Hinderks and Thomaschewski (2017)** — cited in `[P048]` — **NOT FOUND in References**.
+- **van Berkel, Ferreira and Kostakos (2017)** — cited in `[P020]`, `[P046]` — **NOT FOUND in References**.
 
 ### 4.2 Unused References (Present in Reference List, Never Cited in Text)
 - `[P065]` Casillo (2021): Casillo M, Massimo De Santo, Lombardi M, Mosca R, Santaniello D, Valentino C (2021) Recommender systems and digital stor...
 - `[P069]` Cao (2024): Cao S (2024) Emotion and cognition: On the cognitive processing model of nostalgia. Frontiers in Psychology, 15, 1440536...
 - `[P070]` Casillo (2021): Casillo M, Colace F, Conte D, Lombardi M, Santaniello D, Valentino C (2021) Context-aware recommender systems and cultur...
+- `[P071]` Garzón-Paredes (2023): Garzón-Paredes A, Royo-Vela M (2023) Effects of heritage on destination image: Multi-method research based on an apprais...
 - `[P073]` Ismail (2014): Ismail N, Masron T, Ahmad A (2014) Understanding cultural heritage visitor behavior: The case of Melaka as World Heritag...
 - `[P074]` Konstantakis (2018): Konstantakis, M., Michalakis, K., Aliprantis, J., Kalatha, E., Moraitou, E., & Caridakis, G. (2018, July). A methodology...
 - `[P075]` Konstantakis (2018): Konstantakis, M., Aliprantis, J., Michalakis, K., & Caridakis, G. (2018, September). Recommending user experiences based...
+- `[P078]` Mark (2023): Mark G (2023) Attention span: Finding focus for a fulfilling life. HarperCollins UK....
 - `[P083]` Saariluoma (2014): Saariluoma P, Jokinen JPP (2014) Emotional dimensions of user experience: A user psychological analysis. International J...
 - `[P088]` Huang (2025): Huang X, Li Y, Tian F (2025) Enhancing user experience in interactive virtual museums for cultural heritage learning thr...
+- `[P089]` Spillers (2023): Spillers F (2023) Power of diary studies in UX research. Experience Dynamics. https://frankspillers.com/power-of-diary-s...
+- `[P090]` Travis (2023): Travis D, Hodgson P (2023) Think like a UX researcher. https://doi.org/10.1201/9781003411116...
 
 ### 4.3 Author / `et al.` Mismatches
 - `[P059]` `e.g., Konstantakis et al., 2023` → In-text uses `et al.`, but reference `[P077]` lists only 1 author (Konstantakis).
@@ -129,7 +131,7 @@
 ### 4.4 Ambiguous Author-Year Citations (Need `a`/`b` Disambiguation)
 - **Casillo (2021)** has 2 reference entries (`[P065]`, `[P070]`); cited without `a`/`b` in none.
 - **Konstantakis (2018)** has 2 reference entries (`[P074]`, `[P075]`); cited without `a`/`b` in none.
-- **Schrepp (2017)** has 2 reference entries (`[P072]`, `[P087]`); cited without `a`/`b` in `[P011]`, `[P015]`, `[P020]`, `[P045]`, `[P046]`, `[P053]`, `[P059]`.
+- **Schrepp (2017)** has 2 reference entries (`[P072]`, `[P087]`); cited without `a`/`b` in `[P011]`, `[P015]`, `[P020]`, `[P045]`, `[P053]`, `[P059]`.
 
 ### 4.5 Reference List Alphabetical & Formatting Issues
 - **Out of alphabetical order:** `[P066]` Almeshari (2019) appears after `[P065]` Casillo (2021)
@@ -142,23 +144,6 @@
 
 | Paragraph | Raw In-Text Citation | Issues |
 |---|---|---|
-| `[P040]` | `Konstantakis et al., 2022` | Comma before year |
-| `[P042]` | `Garzón-Paredes & Royo-Vela, 2023` | APA `&` → `and`, Comma before year |
-| `[P042]` | `Konstantakis et al., 2022` | Comma before year |
-| `[P045]` | `Mark, 2023` | Comma before year |
-| `[P045]` | `Schrepp, Hinderks & Thomaschewski, 2017` | APA `&` → `and`, Comma before year |
-| `[P045]` | `Hinderks et al., 2019` | Comma before year |
-| `[P046]` | `Bolger et al., 2003` | Comma before year |
-| `[P046]` | `Spillers, 2023` | Comma before year |
-| `[P046]` | `Travis & Hodgson, 2023` | APA `&` → `and`, Comma before year |
-| `[P046]` | `User Interviews, 2024` | Comma before year |
-| `[P046]` | `Travis & Hodgson, 2023` | APA `&` → `and`, Comma before year |
-| `[P046]` | `Schrepp et al., 2017` | Comma before year |
-| `[P047]` | `Bolger et al., 2003` | Comma before year |
-| `[P047]` | `Konstantakis et al., 2022` | Comma before year |
-| `[P047]` | `Travis & Hodgson, 2023` | APA `&` → `and`, Comma before year |
-| `[P047]` | `Garzón-Paredes & Royo-Vela, 2023` | APA `&` → `and`, Comma before year |
-| `[P049]` | `Mark, 2023` | Comma before year |
 | `[P052]` | `Konstantakis et al., 2022` | Comma before year |
 | `[P053]` | `Schrepp, Hinderks & Thomaschewski, 2017` | APA `&` → `and`, Comma before year |
 | `[P053]` | `Hinderks et al., 2019` | Comma before year |
