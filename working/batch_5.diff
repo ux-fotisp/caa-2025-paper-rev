@@ -1,0 +1,115 @@
+<<<<<<< ORIGINAL
+[P058] 9. Applicability to Cultural Heritage and Tourism Settings, Future Prospects, Discussion and Conclusion
+
+[P059] UX evaluation frameworks must account for real-world variability in contexts like mobile kiosks, AR tours, and rural sites (Raptis et al., 2019). Kiosks enable immediate feedback; AR blends immersion with adaptive prompting; rural solutions use offline caching for accessibility (Serafin et al., 2023). Claims are justified by literature, not overstated. Future directions include ML integration for real-time personalization, fostering inclusive tourism. Broader applications in smart tourism align with digital trends. This work's novelty—CCIM with low-burden mixed methods—fills gaps in prior studies (e.g., Konstantakis et al., 2023), hypothesizing improved engagement metrics in trials. This research advances a culturally contextualized intelligent matching (CCIM) model grounded in the ACUX persona typology, integrated with low-burden UX evaluation tools like UEQ-S and micro-diary studies. By synthesizing cultural user experience foundations, persona-driven profiling, emotion modeling via the Geneva Emotion Wheel, and mixed-method pipelines, the framework addresses gaps in personalization for heterogeneous heritage visitors. The novelty lies in its dynamic, context-aware approach that enhances recommendation relevance, emotional resonance, and ecological validity while mitigating attention fatigue. Overall, this conceptual work provides a robust foundation for adaptive systems in cultural informatics and HCI, demonstrating potential to boost authenticity, engagement, and satisfaction in tourism domains (Konstantakis et al., 2023; Schrepp et al., 2017; Bolger et al., 2003). Several implications and open questions emerge from this framework. How can persona profiling ethically avoid cultural stereotypes while promoting inclusivity for diverse groups? The balance between advanced technologies like AR and accessibility in rural settings invites debate, especially on data privacy in feedback loops. Scalability of mixed methods in agile pipelines raises issues of integration with heritage platforms and interdisciplinary collaboration among HCI specialists, curators, and users. These discussions highlight equitable digital evolution in heritage, potential biases in emotion modeling, and socio-economic effects on tourism (Raptis et al., 2019; Serafin et al., 2023). Future efforts should focus on empirical trials in varied contexts, testing hypotheses of 15-30% gains in metrics like UEQ-S scores and retention. Integrating machine learning for personalization could leverage multi-modal data to predict needs and enrich narratives. Expand to smart tourism sectors like hospitality and gastronomy for cross-industry insights, targeting underrepresented users and sustainable practices. Investigate phased GEW deployment for detailed affective insights, offline features for equity, and long-term UX studies. This path advances seamless, inclusive experiences, merging innovation with ethical considerations (Konstantakis et al., 2023).
+=======
+[P058] 9. Discussion, Limitations, and Conclusion
+
+[P059] Operationalizing a culturally contextualized matching and evaluation workflow across heritage venues requires accommodating substantial variation in technical infrastructure and visitor interaction modes. Shared mobile kiosks in high-throughput museums favor rapid, walk-up profiling and brief immediate ratings, whereas augmented and mixed-reality museum tours demand tighter coordination between adaptive content pacing and visitors' cognitive load. Research in adaptive mixed-reality heritage games shows that individual differences in cognitive processing shape players' behaviour and immersion, underscoring why adaptive delivery cannot rely on uniform interaction assumptions (Raptis, Fidas and Avouris 2018). By contrast, rural archaeological parks and low-bandwidth heritage sites impose distinct architectural requirements—such as local caching and offline-first diary capture with deferred synchronization—so that evaluation and recommendation logic degrade gracefully where continuous connectivity is unavailable.
+
+[P093] Deploying socio-cultural profiling and longitudinal UX tracking also introduces substantive ethical, privacy, and fairness obligations. Aligning feedback loops with GDPR requires strict data minimization, explicit informed consent, and anonymization or pseudonymization of diary entries, while transparently managing the privacy–personalization trade-off when richer visitor disclosures promise more tailored recommendations. To guard against cultural stereotyping and exclusion, ACUX personas within CCIM must be treated as fluid, user-correctable hypotheses rather than fixed demographic labels, giving visitors transparent control to revise or opt out of persona weights at any point. Without active diversity safeguards, persona-driven matching also risks reinforcing filter bubbles that narrow cultural discovery, compounding cold-start inequity for first-time or underrepresented visitors, and introducing emotion-model cultural bias if affective categories fail to reflect local interpretive norms. Equitable heritage deployment therefore depends on WCAG 2.2+ accessibility compliance across mobile and kiosk interfaces alongside offline-capable workflows that prevent connectivity disparities from excluding visitors.
+
+[P094] As a pre-empirical contribution, CCIM has not yet undergone human-subject field trials, and its operational effectiveness, completion rates, and real-world or ecological validity remain to be established when the framework is empirically applied in live heritage settings. Future validation should therefore implement a multi-site evaluation protocol using controlled or crossover comparisons between ACUX-driven CCIM recommendations and non-persona baselines across diverse visitor cohorts. Quantitative analysis should apply mixed-effects modelling to post-visit and 24-hour UEQ-S ratings alongside systematic thematic coding of micro-diary entries, enabling empirical testing of the illustrative pre-empirical planning hypotheses outlined in Section 8 rather than treating them as expected outcomes. Subsequent phases should evaluate whether optional standard GEW deployment deepens affective insight without increasing attrition—psychometrically validating any mobile simplification before operational use—while grounding iterative refinement in sustained interdisciplinary collaboration among museum curators, heritage specialists, and HCI researchers.
+
+[P095] In conclusion, this paper introduces Culturally Contextualized Intelligent Matching (CCIM) primarily as a conceptual framework paired with a proposed low-burden methodological protocol for future empirical application in cultural heritage and tourism. By coupling the ACUX multi-persona taxonomy with phased UEQ-S screening, brief reflective micro-diaries, and an optional Geneva Emotion Wheel affective extension, CCIM establishes a structured blueprint for culturally attuned adaptation. Realizing its potential now depends on transparent, inclusive field evaluations that test both personalization utility and visitor-centered ethics under real-world conditions.
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P061] The authors declare that they comply with the PCI rule of having no financial conflicts of interest in relation to the content of the article.
+=======
+[P061] The authors have no competing interests to declare.
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P065] Casillo M, Massimo De Santo, Lombardi M, Mosca R, Santaniello D, Valentino C (2021) Recommender systems and digital storytelling to enhance tourism experience in cultural heritage sites. In Proceedings of IEEE International Smart Computing Conference (SMARTCOMP), 323–328. https://doi.org/10.1109/SMARTCOMP52413.2021.00067
+
+[P066] Almeshari M, Dowell J, Nyhan J (2019) Using personas to model museum visitors. In Proceedings of the 27th ACM International Conference on User Modeling, Adaptation and Personalization Adjunct, 401–405. ACM. https://doi.org/10.1145/3314183.3323867
+
+[P067] An J, Kwak H, Jung S, Salminen J, Admad M, Jansen BJ (2018) Imaginary people representing real numbers: Generating personas from online social media data. ACM Transactions on the Web, 12(4), 1–26. https://doi.org/10.1145/3265986
+
+[P068] Bolger N, Davis A, Rafaeli E (2003) Diary methods: Capturing life as it is lived. Annual Review of Psychology, 54(1), 579–616. https://doi.org/10.1146/annurev.psych.54.101601.145030
+
+[P069] Cao S (2024) Emotion and cognition: On the cognitive processing model of nostalgia. Frontiers in Psychology, 15, 1440536. https://doi.org/10.3389/fpsyg.2024.1440536
+
+[P070] Casillo M, Colace F, Conte D, Lombardi M, Santaniello D, Valentino C (2021) Context-aware recommender systems and cultural heritage: A survey. Journal of Ambient Intelligence and Humanized Computing, 14(4), 3109–3127. https://doi.org/10.1007/s12652-021-03438-9
+
+[P071] Garzón-Paredes A, Royo-Vela M (2023) Effects of heritage on destination image: Multi-method research based on an appraisal approach to emotional response in-situ. Journal of Heritage Tourism. https://doi.org/10.1080/1743873X.2023.2178926
+
+[P072] Schrepp M, Hinderks A, Thomaschewski J (2017) Construction of a benchmark for the user experience questionnaire (UEQ). International Journal of Interactive Multimedia and Artificial Intelligence, 4(4), 40–44. https://doi.org/10.9781/ijimai.2017.445
+
+[P073] Ismail N, Masron T, Ahmad A (2014) Understanding cultural heritage visitor behavior: The case of Melaka as World Heritage City. Procedia - Social and Behavioral Sciences, 130, 1–10. https://doi.org/10.1016/j.sbspro.2014.04.001
+
+[P074] Konstantakis, M., Michalakis, K., Aliprantis, J., Kalatha, E., Moraitou, E., & Caridakis, G. (2018, July). A methodology for optimised cultural user personas experience-CURE architecture. In Proceedings of the 32nd International BCS Human Computer Interaction Conference. BCS Learning & Development.
+
+[P075] Konstantakis, M., Aliprantis, J., Michalakis, K., & Caridakis, G. (2018, September). Recommending user experiences based on extracted cultural personas for mobile applications-REPEAT methodology. In MobileCH@ mobile HCI.
+
+[P076] Konstantakis M, Christodoulou Y, Alexandridis G, Teneketzis A, Caridakis G (2022) ACUX typology: A harmonisation of cultural-visitor typologies for multi-profile classification. Digital, 2(3), 365–378. https://doi.org/10.3390/digital2030020
+
+[P077] Konstantakis M (2023) Augmented cultural user experience – ACUX. 1–5. https://doi.org/10.1145/3609987.3610017
+
+[P078] Mark G (2023) Attention span: Finding focus for a fulfilling life. HarperCollins UK.
+
+[P079] McKercher B, du Cros H (2003) Testing a cultural tourism typology. International Journal of Tourism Research, 5(1), 45–58. https://doi.org/10.1002/jtr.417
+
+[P080] Nielsen L (2013) Personas – User focused design. Springer. https://doi.org/10.1007/978-1-4471-4084-9
+
+[P081] Othman MK, Nogo IR, Borhan MM, Husin Z, Rusdi SD, Abdullah SAC, Aminuddin A, Ismail N (2024) A comprehensive user experience analysis of cultural heritage progressive web app using a hybrid UEQ-IPA approach. ACM Journal on Computing and Cultural Heritage, 17(2), 1–22. https://doi.org/10.1145/3647998
+
+[P082] Raptis GE, Fidas C, Avouris N (2019) Effects of mixed-reality on players' behaviour and immersion in a cultural tourism game: A cognitive processing perspective. International Journal of Human-Computer Studies, 126, 69–79. https://doi.org/10.1016/j.ijhcs.2018.02.003
+
+[P083] Saariluoma P, Jokinen JPP (2014) Emotional dimensions of user experience: A user psychological analysis. International Journal of Human-Computer Studies, 72(12), 859–869. https://doi.org/10.1080/10447318.2013.858460
+
+[P084] Sacharin V, Schlegel K, Scherer KR (2012) Geneva emotion wheel rating study. Center for Person, Kommunikation, Aalborg University, NCCR Affective Sciences. Aalborg University, Aalborg.
+
+[P085] Salminen J, Guan KW, Jung SG, Jansen BJ (2022) Use cases for design personas: A systematic review and new frontiers. In Proceedings of the CHI Conference on Human Factors in Computing Systems (Article 265, 1–21). ACM. https://doi.org/10.1145/3491102.3517589
+
+[P086] Scherer KR (2005) What are emotions? And how can they be measured? Social Science Information, 44(4), 695–729. https://doi.org/10.1177/0539018405058216
+
+[P087] Schrepp M, Hinderks A, Thomaschewski J (2017) Design and evaluation of a short version of the user experience questionnaire (UEQ-S). International Journal of Interactive Multimedia and Artificial Intelligence, 4(6), 103–108. https://doi.org/10.9781/ijimai.2017.09.001
+
+[P088] Huang X, Li Y, Tian F (2025) Enhancing user experience in interactive virtual museums for cultural heritage learning through extended reality: The case of Sanxingdui bronzes. IEEE Access, 1–1. https://doi.org/10.1109/access.2025.3556938
+
+[P089] Spillers F (2023) Power of diary studies in UX research. Experience Dynamics. https://frankspillers.com/power-of-diary-studies-in-ux-research/
+
+[P090] Travis D, Hodgson P (2023) Think like a UX researcher. https://doi.org/10.1201/9781003411116
+
+[P091] User Interviews (2024) Diary studies: A guide to longitudinal UX research. https://www.userinterviews.com/ux-research-field-guide-chapter/diary-studies
+
+[P092] Vosinakis S (2025) (Co)designing mixed reality experiences for the enrichment of intangible cultural heritage in museum exhibits: Conceptual framework, (co)design methods, and case studies [Doctoral dissertation]. National Archive of Ph.D. Theses. https://www.didaktorika.gr/eadd/handle/10442/59465
+=======
+[P065] Almeshari, M, Dowell, J and Nyhan, J (2019) Using personas to model museum visitors. In: *Adjunct Publication of the 27th Conference on User Modeling, Adaptation and Personalization (UMAP '19 Adjunct)*, pp. 401–405. ACM. https://doi.org/10.1145/3314183.3323867
+
+[P066] An, J, Kwak, H, Jung, S, Salminen, J, Admad, M and Jansen, BJ (2018) Imaginary people representing real numbers: Generating personas from online social media data. *ACM Transactions on the Web*, 12(4): Article 27. https://doi.org/10.1145/3265986
+
+[P067] Bolger, N, Davis, A and Rafaeli, E (2003) Diary methods: Capturing life as it is lived. *Annual Review of Psychology*, 54: 579–616. https://doi.org/10.1146/annurev.psych.54.101601.145030
+
+[P068] Casillo, M, Colace, F, Conte, D, Lombardi, M, Santaniello, D and Valentino, C (2023) Context-aware recommender systems and cultural heritage: A survey. *Journal of Ambient Intelligence and Humanized Computing*, 14(4): 3109–3127. https://doi.org/10.1007/s12652-021-03438-9
+
+[P069] Dabbish, L, Mark, G and González, VM (2011) Why do I keep interrupting myself? Environment, habit and self-interruption. In: *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '11)*, pp. 3127–3130. ACM. https://doi.org/10.1145/1978942.1979405
+
+[P070] Konstantakis, M (2023) Augmented cultural user experience – ACUX. In: *CHIGREECE 2023: 2nd International Conference of the ACM Greek SIGCHI Chapter*, pp. 1–5. ACM. https://doi.org/10.1145/3609987.3610017
+
+[P071] Konstantakis, M, Christodoulou, Y, Alexandridis, G, Teneketzis, A and Caridakis, G (2022) ACUX typology: A harmonisation of cultural-visitor typologies for multi-profile classification. *Digital*, 2(3): 365–378. https://doi.org/10.3390/digital2030020
+
+[P072] McKercher, B and du Cros, H (2003) Testing a cultural tourism typology. *International Journal of Tourism Research*, 5(1): 45–58. https://doi.org/10.1002/jtr.417
+
+[P073] Nielsen, L (2013) *Personas – User focused design*. Springer. https://doi.org/10.1007/978-1-4471-4084-9
+
+[P074] Othman, MK, Norman Anuar, N, Barawi, MH, Yahya, ASA-H and Abdul Manaf, AA (2024) A comprehensive user experience analysis of cultural heritage progressive web app using a hybrid UEQ-IPA approach. *ACM Journal on Computing and Cultural Heritage*, 17(2): 1–19. https://doi.org/10.1145/3647998
+
+[P075] Raptis, GE, Fidas, C and Avouris, N (2018) Effects of mixed-reality on players' behaviour and immersion in a cultural tourism game: A cognitive processing perspective. *International Journal of Human-Computer Studies*, 114: 69–79. https://doi.org/10.1016/j.ijhcs.2018.02.003
+
+[P076] Royo Vela, M and Garzón Paredes, A (2023) Effects of heritage on destination image: Multi-method research based on an appraisal approach to emotional response in-situ. *Journal of Heritage Tourism*, 18(4): 531–555. https://doi.org/10.1080/1743873X.2023.2178926
+
+[P077] Salminen, J, Guan, KW, Jung, S-G and Jansen, BJ (2022) Use cases for design personas: A systematic review and new frontiers. In: *Proceedings of the 2022 CHI Conference on Human Factors in Computing Systems (CHI '22)*, Article 543, pp. 1–21. ACM. https://doi.org/10.1145/3491102.3517589
+
+[P078] Scherer, KR (2005) What are emotions? And how can they be measured? *Social Science Information*, 44(4): 695–729. https://doi.org/10.1177/0539018405058216
+
+[P079] Scherer, KR, Shuman, V, Fontaine, JJR and Soriano, C (2013) The GRID meets the Wheel: Assessing emotional feeling via self-report. In: Fontaine, JJR, Scherer, KR and Soriano, C (eds.), *Components of emotional meaning: A sourcebook*, pp. 281–298. Oxford University Press. https://doi.org/10.1093/acprof:oso/9780199592746.003.0019
+
+[P080] Schrepp, M, Hinderks, A and Thomaschewski, J (2017) Design and evaluation of a short version of the User Experience Questionnaire (UEQ-S). *International Journal of Interactive Multimedia and Artificial Intelligence*, 4(6): 103–108. https://doi.org/10.9781/ijimai.2017.09.001
+
+[P081] van Berkel, N, Ferreira, D and Kostakos, V (2017) The experience sampling method on mobile devices. *ACM Computing Surveys*, 50(6): Article 93, 1–40. https://doi.org/10.1145/3123988
+
+[P082] Vosinakis, S and Koutsabasis, P (2025) Conveying intangible cultural heritage via mixed-reality installations in museums: Reflections from three case studies. In: Liarokapis, F, Shehade, M, Aristidou, A and Chrysanthou, Y (eds.), *Interactive media for cultural heritage*, pp. 3–26. Springer Nature Switzerland. https://doi.org/10.1007/978-3-031-61018-9_1
+>>>>>>> REVISED

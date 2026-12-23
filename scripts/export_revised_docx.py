@@ -12,6 +12,7 @@ Features:
 """
 
 import argparse
+from copy import deepcopy
 import difflib
 import io
 import os
@@ -24,6 +25,8 @@ from typing import Dict, List, Optional, Tuple
 try:
     from docx import Document
     from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
     from docx.shared import Inches, Pt
 except ImportError:
     print("python-docx is required; install it with: python -m pip install -r requirements.txt", file=sys.stderr)
@@ -51,9 +54,42 @@ UNNUMBERED_H1 = {
 }
 
 
+INLINE_TOKEN_RE = re.compile(r"(\*\*[^*\n]+?\*\*|\*[^*\n]+?\*|`[^`\n]+?`)")
+
+
 def clean_inline(text: str) -> str:
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
-    return re.sub(r"(\*\*|__|\*|_|`)", "", text)
+
+    def _strip(m: re.Match) -> str:
+        tok = m.group(0)
+        if tok.startswith("**") and tok.endswith("**"):
+            return tok[2:-2]
+        return tok[1:-1]
+
+    return INLINE_TOKEN_RE.sub(_strip, text)
+
+
+def add_formatted_paragraph(document: Document, text: str, style: str = "Normal"):
+    """Create a paragraph rendering Markdown *italic* and **bold** as Word runs while preserving URL underscores."""
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    p = document.add_paragraph(style=style)
+    pos = 0
+    for m in INLINE_TOKEN_RE.finditer(text):
+        if m.start() > pos:
+            p.add_run(text[pos : m.start()])
+        tok = m.group(0)
+        if tok.startswith("**") and tok.endswith("**"):
+            run = p.add_run(tok[2:-2])
+            run.bold = True
+        elif tok.startswith("*") and tok.endswith("*"):
+            run = p.add_run(tok[1:-1])
+            run.italic = True
+        else:
+            p.add_run(tok[1:-1])
+        pos = m.end()
+    if pos < len(text):
+        p.add_run(text[pos:])
+    return p
 
 
 def parse_table_row(line: str) -> List[str]:
@@ -216,9 +252,9 @@ def export_markdown(markdown_path: Path, output_path: Path, source_docx: Optiona
         elif not in_references and NUMBERED_H1_RE.match(text) and not text.endswith(".") and len(text) < 160 and pid not in {"P002", "P003", "P004", "P005"}:
             document.add_heading(clean_inline(text), level=1)
         elif text.startswith(("- ", "* ", "+ ")):
-            document.add_paragraph(clean_inline(text[2:]), style="List Bullet")
+            add_formatted_paragraph(document, text[2:], style="List Bullet")
         else:
-            p = document.add_paragraph(clean_inline(text), style="Normal")
+            p = add_formatted_paragraph(document, text, style="Normal")
             if in_references:
                 p.paragraph_format.space_after = Pt(4)
 
@@ -309,6 +345,256 @@ def generate_diff_summary(baseline_path: Path, revised_path: Path, diff_output: 
     diff_output.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
 
 
+LEADIN_RE = re.compile(r"^((?:Step\s+\d+:[^:]+:|(?:Table|Figure)\s+\d+\s*-))\s*(.*)$")
+
+
+def _rpr_is_italic(rpr) -> bool:
+    if rpr is None:
+        return False
+    el = rpr.find(qn("w:i"))
+    if el is None:
+        return False
+    val = el.get(qn("w:val"))
+    return val not in {"0", "false", "False"}
+
+
+def _rpr_is_bold(rpr) -> bool:
+    if rpr is None:
+        return False
+    el = rpr.find(qn("w:b"))
+    if el is None:
+        return False
+    val = el.get(qn("w:val"))
+    return val not in {"0", "false", "False"}
+
+
+def _get_dominant_rpr(p_el, prefer_non_italic: bool = True):
+    """Return a clean deepcopy of the dominant run <w:rPr> in p_el by character weight."""
+    weights: Dict[str, Tuple[int, object]] = {}
+    non_italic_weights: Dict[str, Tuple[int, object]] = {}
+
+    for r in p_el.iter(qn("w:r")):
+        txt = "".join(t.text or "" for t in r.findall(qn("w:t")))
+        if not txt.strip():
+            continue
+        rpr = r.find(qn("w:rPr"))
+        key = str(rpr.xml) if rpr is not None else "__NONE__"
+        prev_w, _ = weights.get(key, (0, rpr))
+        weights[key] = (prev_w + len(txt), rpr)
+        if not _rpr_is_italic(rpr):
+            prev_ni, _ = non_italic_weights.get(key, (0, rpr))
+            non_italic_weights[key] = (prev_ni + len(txt), rpr)
+
+    pool = non_italic_weights if (prefer_non_italic and non_italic_weights) else weights
+    if not pool:
+        pPr = p_el.find(qn("w:pPr"))
+        p_rpr = pPr.find(qn("w:rPr")) if pPr is not None else None
+        return deepcopy(p_rpr) if p_rpr is not None else None
+
+    _, best_rpr = max(pool.values(), key=lambda item: item[0])
+    if best_rpr is None:
+        return None
+    cloned = deepcopy(best_rpr)
+    for tag in ("w:strike", "w:dstrike"):
+        for el in list(cloned.findall(qn(tag))):
+            cloned.remove(el)
+    return cloned
+
+
+def _paragraph_has_bold_leadin(p_el) -> bool:
+    """Return True if the first non-empty run of p_el is bold while a longer later run is non-bold."""
+    runs = []
+    for r in p_el.iter(qn("w:r")):
+        txt = "".join(t.text or "" for t in r.findall(qn("w:t")))
+        if txt.strip():
+            runs.append((_rpr_is_bold(r.find(qn("w:rPr"))), len(txt)))
+    if len(runs) < 2:
+        return False
+    return runs[0][0] and any((not is_b) and length > runs[0][1] for is_b, length in runs[1:])
+
+
+def _build_xml_run(text: str, base_rpr, italic: bool = False, bold: bool = False):
+    r = OxmlElement("w:r")
+    rpr = deepcopy(base_rpr) if base_rpr is not None else OxmlElement("w:rPr")
+    if italic:
+        for tag in ("w:i", "w:iCs"):
+            for el in list(rpr.findall(qn(tag))):
+                rpr.remove(el)
+        rpr.append(OxmlElement("w:i"))
+    if bold:
+        for tag in ("w:b", "w:bCs"):
+            for el in list(rpr.findall(qn(tag))):
+                rpr.remove(el)
+        rpr.append(OxmlElement("w:b"))
+    if len(rpr) > 0:
+        r.append(rpr)
+    t = OxmlElement("w:t")
+    t.set(qn("xml:space"), "preserve")
+    t.text = text
+    r.append(t)
+    return r
+
+
+def _clear_p_runs(p_el):
+    """Remove all run/hyperlink/revision content children from <w:p>, preserving <w:pPr>."""
+    drop_tags = {
+        qn("w:r"),
+        qn("w:hyperlink"),
+        qn("w:ins"),
+        qn("w:del"),
+        qn("w:fldSimple"),
+        qn("w:smartTag"),
+    }
+    for child in list(p_el):
+        if child.tag in drop_tags:
+            p_el.remove(child)
+
+
+def _populate_p_runs(p_el, text: str, base_rpr, preserve_step_bold: bool = False):
+    """Render text with Markdown *italic* / **bold** spans into <w:p> using base_rpr."""
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    remainder = text
+    if preserve_step_bold:
+        m_step = LEADIN_RE.match(text)
+        if m_step:
+            p_el.append(_build_xml_run(m_step.group(1), base_rpr, bold=True))
+            if m_step.group(2):
+                remainder = " " + m_step.group(2)
+            else:
+                remainder = ""
+
+    pos = 0
+    for m in INLINE_TOKEN_RE.finditer(remainder):
+        if m.start() > pos:
+            p_el.append(_build_xml_run(remainder[pos : m.start()], base_rpr))
+        tok = m.group(0)
+        if tok.startswith("**") and tok.endswith("**"):
+            p_el.append(_build_xml_run(tok[2:-2], base_rpr, bold=True))
+        elif tok.startswith("*") and tok.endswith("*"):
+            p_el.append(_build_xml_run(tok[1:-1], base_rpr, italic=True))
+        else:
+            p_el.append(_build_xml_run(tok[1:-1], base_rpr))
+        pos = m.end()
+    if pos < len(remainder):
+        p_el.append(_build_xml_run(remainder[pos:], base_rpr))
+
+
+def _update_cell_in_place(cell, new_text: str):
+    """Replace a table cell's text in-place while preserving its original <w:pPr> and dominant <w:rPr>."""
+    if not cell.paragraphs:
+        return
+    p0 = cell.paragraphs[0]
+    if p0.text.strip() == new_text.strip() and len(cell.paragraphs) == 1:
+        return
+    base_rpr = _get_dominant_rpr(p0._p, prefer_non_italic=True)
+    _clear_p_runs(p0._p)
+    _populate_p_runs(p0._p, new_text, base_rpr, preserve_step_bold=False)
+    for extra_p in cell.paragraphs[1:]:
+        extra_p._p.getparent().remove(extra_p._p)
+
+
+def export_from_template(markdown_path: Path, output_path: Path, source_docx: Path) -> Tuple[Document, Dict]:
+    """Clone source_docx in-place so page setup, fonts, spacing, figures, and table styles match 1:1."""
+    raw_lines = markdown_path.read_text(encoding="utf-8").splitlines()
+    kept_lines, trailing_tables = pre_extract_trailing_tables(raw_lines)
+
+    revised_entries: List[Tuple[str, str]] = []
+    for line in kept_lines:
+        stripped = line.strip()
+        if not stripped or stripped == "# Manuscript mirror":
+            continue
+        m = PARAGRAPH_ID_RE.match(stripped)
+        if m:
+            pid = m.group(1)
+            text = PARAGRAPH_ID_RE.sub("", stripped).strip()
+            revised_entries.append((pid, text))
+
+    document = Document(source_docx)
+
+    # Map non-empty original body paragraphs 1-to-1 to [P001..P092] (matching extract_docx.py)
+    orig_para_map: Dict[str, object] = {}
+    para_num = 0
+    for p in document.paragraphs:
+        if p.text.strip():
+            para_num += 1
+            orig_para_map[f"P{para_num:03d}"] = p
+
+    revised_pids = {pid for pid, _ in revised_entries}
+    last_anchor_el = None
+    last_anchor_rpr = None
+
+    for pid, rev_text in revised_entries:
+        if pid in orig_para_map:
+            p = orig_para_map[pid]
+            p_el = p._p
+            has_md_emphasis = bool(INLINE_TOKEN_RE.search(rev_text))
+            orig_clean = p.text.strip()
+            rev_clean = clean_inline(rev_text).strip()
+            base_rpr = _get_dominant_rpr(p_el, prefer_non_italic=True)
+
+            if orig_clean != rev_clean or has_md_emphasis:
+                had_step_bold = _paragraph_has_bold_leadin(p_el)
+                _clear_p_runs(p_el)
+                _populate_p_runs(p_el, rev_text, base_rpr, preserve_step_bold=had_step_bold)
+
+            last_anchor_el = p_el
+            last_anchor_rpr = base_rpr
+        else:
+            # Newly added paragraph (e.g., [P093], [P094], [P095]): clone anchor's <w:pPr> & dominant <w:rPr>
+            if last_anchor_el is None:
+                raise ValueError(f"Cannot insert new paragraph [{pid}] before any existing anchor paragraph.")
+            new_p = OxmlElement("w:p")
+            anchor_pPr = last_anchor_el.find(qn("w:pPr"))
+            if anchor_pPr is not None:
+                new_p.append(deepcopy(anchor_pPr))
+            _populate_p_runs(new_p, rev_text, last_anchor_rpr, preserve_step_bold=False)
+            last_anchor_el.addnext(new_p)
+            last_anchor_el = new_p
+
+    # Cleanly remove deleted paragraphs ([P038], [P083–P092]) from the XML tree
+    for pid, p in orig_para_map.items():
+        if pid not in revised_pids:
+            parent = p._p.getparent()
+            if parent is not None:
+                parent.remove(p._p)
+
+    # Update Tables 1 & 2 in-place on original <w:tbl> elements (preserving styles, borders, widths, fonts)
+    for t_idx, table in enumerate(document.tables, start=1):
+        # Remove empty spacer rows
+        for row in list(table.rows):
+            if all(not cell.text.strip() for cell in row.cells):
+                row._tr.getparent().remove(row._tr)
+
+        if t_idx in trailing_tables:
+            headers, rows = trailing_tables[t_idx]
+            clean_rows = [r for r in rows if any(c.strip() for c in r)]
+            target_matrix = [headers] + clean_rows
+            for r_i, target_row in enumerate(target_matrix):
+                if r_i >= len(table.rows):
+                    # Clone last row XML if extra rows are ever added
+                    new_tr = deepcopy(table.rows[-1]._tr)
+                    table._tbl.append(new_tr)
+                doc_row = table.rows[r_i]
+                for c_i, val in enumerate(target_row):
+                    if c_i < len(doc_row.cells):
+                        _update_cell_in_place(doc_row.cells[c_i], val)
+            # Remove any excess rows if revised table shrunk
+            while len(table.rows) > len(target_matrix):
+                table.rows[-1]._tr.getparent().remove(table.rows[-1]._tr)
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    document.save(output_path)
+
+    embedded_figs = sum(1 for p in document.paragraphs for _ in p._p.iter(qn("wp:extent")))
+    stats = {
+        "paragraphs": len(document.paragraphs),
+        "tables": len(document.tables),
+        "images_embedded": embedded_figs,
+        "styles_used": sorted({p.style.name for p in document.paragraphs if p.text.strip() and p.style}),
+    }
+    return document, stats
+
+
 def document_word_count(document: Document) -> int:
     parts = [paragraph.text for paragraph in document.paragraphs]
     parts.extend(cell.text for table in document.tables for row in table.rows for cell in row.cells)
@@ -334,7 +620,13 @@ def main():
         "--source-docx",
         type=Path,
         default=Path("inputs/original_submitted.docx"),
-        help="source DOCX from which Figure 1 & Figure 2 images are extracted",
+        help="source DOCX template for in-place formatting preservation and embedded figures",
+    )
+    parser.add_argument(
+        "--preserve-template",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="clone --source-docx in-place to preserve exact original formatting (default: True)",
     )
     parser.add_argument(
         "--track-diff",
@@ -367,9 +659,15 @@ def main():
     ):
         parser.error("output must not overwrite inputs/original_submitted.docx")
 
-    document, stats = export_markdown(args.markdown, args.output, args.source_docx)
+    if args.preserve_template and args.source_docx and args.source_docx.is_file():
+        document, stats = export_from_template(args.markdown, args.output, args.source_docx)
+        mode_label = "in-place template clone"
+    else:
+        document, stats = export_markdown(args.markdown, args.output, args.source_docx)
+        mode_label = "fresh document build"
+
     total_words = document_word_count(document)
-    print(f"Exported revised manuscript to {args.output}")
+    print(f"Exported revised manuscript to {args.output} ({mode_label})")
     print(f"Final word count: {total_words} (cap: {args.max_words})")
     print(f"Styles used: {', '.join(stats['styles_used'])}")
     print(f"Tables: {stats['tables']} | Embedded figures: {stats['images_embedded']}")
