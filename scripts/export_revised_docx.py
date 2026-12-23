@@ -51,9 +51,42 @@ UNNUMBERED_H1 = {
 }
 
 
+INLINE_TOKEN_RE = re.compile(r"(\*\*[^*\n]+?\*\*|\*[^*\n]+?\*|`[^`\n]+?`)")
+
+
 def clean_inline(text: str) -> str:
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
-    return re.sub(r"(\*\*|__|\*|_|`)", "", text)
+
+    def _strip(m: re.Match) -> str:
+        tok = m.group(0)
+        if tok.startswith("**") and tok.endswith("**"):
+            return tok[2:-2]
+        return tok[1:-1]
+
+    return INLINE_TOKEN_RE.sub(_strip, text)
+
+
+def add_formatted_paragraph(document: Document, text: str, style: str = "Normal"):
+    """Create a paragraph rendering Markdown *italic* and **bold** as Word runs while preserving URL underscores."""
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    p = document.add_paragraph(style=style)
+    pos = 0
+    for m in INLINE_TOKEN_RE.finditer(text):
+        if m.start() > pos:
+            p.add_run(text[pos : m.start()])
+        tok = m.group(0)
+        if tok.startswith("**") and tok.endswith("**"):
+            run = p.add_run(tok[2:-2])
+            run.bold = True
+        elif tok.startswith("*") and tok.endswith("*"):
+            run = p.add_run(tok[1:-1])
+            run.italic = True
+        else:
+            p.add_run(tok[1:-1])
+        pos = m.end()
+    if pos < len(text):
+        p.add_run(text[pos:])
+    return p
 
 
 def parse_table_row(line: str) -> List[str]:
@@ -216,9 +249,9 @@ def export_markdown(markdown_path: Path, output_path: Path, source_docx: Optiona
         elif not in_references and NUMBERED_H1_RE.match(text) and not text.endswith(".") and len(text) < 160 and pid not in {"P002", "P003", "P004", "P005"}:
             document.add_heading(clean_inline(text), level=1)
         elif text.startswith(("- ", "* ", "+ ")):
-            document.add_paragraph(clean_inline(text[2:]), style="List Bullet")
+            add_formatted_paragraph(document, text[2:], style="List Bullet")
         else:
-            p = document.add_paragraph(clean_inline(text), style="Normal")
+            p = add_formatted_paragraph(document, text, style="Normal")
             if in_references:
                 p.paragraph_format.space_after = Pt(4)
 
