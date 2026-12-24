@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1386" height="779" viewBox="0 0 1386 779">
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#222222"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1386" height="779" fill="#FFFFFF"/>
+
+  <!-- Row 1 boxes (y=31..220, h=189) -->
+  <rect x="50" y="31" width="282" height="189" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+  <text x="191" y="90" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#111111">Pre-Visit</text>
+  <text x="191" y="122" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="19" fill="#111111">Visitor rates affinity</text>
+  <text x="191" y="148" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="19" fill="#111111">with ACUX personas</text>
+  <text x="191" y="174" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="19" fill="#111111">via Likert scale</text>
+
+  <rect x="404" y="31" width="282" height="189" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+  <text x="545" y="96" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#111111">Pre-Visit</text>
+  <text x="545" y="129" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="19" fill="#111111">Visitor records thoughts</text>
+  <text x="545" y="156" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="19" fill="#111111">through Micro-Diary</text>
+
+  <rect x="745" y="31" width="282" height="189" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+  <text x="886" y="90" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#111111">Post-Visit</text>
+  <text x="886" y="122" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="19" fill="#111111">Visitor completes UEQ-S</text>
+  <text x="886" y="148" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="19" fill="#111111">immediately after</text>
+  <text x="886" y="174" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="19" fill="#111111">the visit</text>
+
+  <rect x="1054" y="31" width="282" height="189" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+  <text x="1195" y="96" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#111111">Post-Visit</text>
+  <text x="1195" y="129" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="19" fill="#111111">Visitor records thoughts</text>
+  <text x="1195" y="156" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="19" fill="#111111">through Micro-Diary</text>
+
+  <!-- Row 1 solid arrows -->
+  <line x1="332" y1="125.5" x2="400" y2="125.5" stroke="#222222" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <line x1="686" y1="125.5" x2="741" y2="125.5" stroke="#222222" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <line x1="1027" y1="125.5" x2="1050" y2="125.5" stroke="#222222" stroke-width="2.4" marker-end="url(#arrow)"/>
+
+  <!-- Dotted optional connector Row 1 -> Row 2 -->
+  <polyline points="1195,220 1195,257 191,257 191,290" fill="none" stroke="#333333" stroke-width="2.2" stroke-dasharray="3,6" marker-end="url(#arrow)"/>
+  <rect x="640" y="242" width="106" height="30" fill="#FFFFFF"/>
+  <text x="693" y="263" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="18" fill="#222222">Optional</text>
+
+  <!-- Row 2 boxes (y=294..484, h=190) -->
+  <rect x="50" y="294" width="282" height="190" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+  <text x="191" y="362" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#111111">Post-Visit</text>
+  <text x="191" y="395" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="19" fill="#111111">Visitor optionally</text>
+  <text x="191" y="422" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="19" fill="#111111">completes GEW</text>
+
+  <rect x="561" y="294" width="282" height="190" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+  <text x="702" y="362" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#111111">24h After Visit</text>
+  <text x="702" y="395" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="19" fill="#111111">Visitor completes</text>
+  <text x="702" y="422" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="19" fill="#111111">UEQ-S</text>
+
+  <rect x="1054" y="294" width="282" height="190" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+  <text x="1195" y="362" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#111111">24h After Visit</text>
+  <text x="1195" y="395" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="19" fill="#111111">Visitor completes</text>
+  <text x="1195" y="422" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="19" fill="#111111">24h Micro-Diary</text>
+
+  <!-- Row 2 solid arrows -->
+  <line x1="332" y1="389" x2="557" y2="389" stroke="#222222" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <line x1="843" y1="389" x2="1050" y2="389" stroke="#222222" stroke-width="2.4" marker-end="url(#arrow)"/>
+
+  <!-- Dotted optional connector Row 2 -> Row 3 -->
+  <polyline points="1195,484 1195,520 191,520 191,553" fill="none" stroke="#333333" stroke-width="2.2" stroke-dasharray="3,6" marker-end="url(#arrow)"/>
+  <rect x="640" y="505" width="106" height="30" fill="#FFFFFF"/>
+  <text x="693" y="526" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="18" fill="#222222">Optional</text>
+
+  <!-- Row 3 boxes (y=557..747, h=190) -->
+  <rect x="50" y="557" width="282" height="190" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+  <text x="191" y="625" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#111111">24h After Visit</text>
+  <text x="191" y="658" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="19" fill="#111111">Visitor optionally</text>
+  <text x="191" y="685" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="19" fill="#111111">completes GEW</text>
+
+  <rect x="561" y="557" width="282" height="190" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+  <text x="702" y="659" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="600" fill="#111111">Collection and Analysis</text>
+
+  <rect x="1054" y="557" width="282" height="190" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+  <text x="1195" y="631" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="20.5" fill="#111111">Adaptation to</text>
+  <text x="1195" y="659" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="20.5" fill="#111111">Recommendation</text>
+  <text x="1195" y="687" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="20.5" fill="#111111">System</text>
+
+  <!-- Row 3 solid arrows -->
+  <line x1="332" y1="652" x2="557" y2="652" stroke="#222222" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <line x1="843" y1="652" x2="1050" y2="652" stroke="#222222" stroke-width="2.4" marker-end="url(#arrow)"/>
+</svg>

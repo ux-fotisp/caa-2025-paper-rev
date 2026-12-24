@@ -23,6 +23,8 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 WORD_RE = re.compile(r"\b[\w’'-]+\b", re.UNICODE)
+URL_RE = re.compile(r"https?://\S+")
+INLINE_CLEAN_RE = re.compile(r"(\*\*[^*\n]+?\*\*|\*[^*\n]+?\*|`[^`\n]+?`|\^[^^\n]+?\^)")
 PARA_RE = re.compile(r"^\[(P\d{3,})\]\s+(.*)$")
 TABLE_HEADING_RE = re.compile(r"^##\s+(Table\s+\d+.*)$")
 MD_HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
@@ -35,6 +37,9 @@ UNNUMBERED_SECTION_HEADINGS = {
     "introduction",
     "conflict of interest disclosure",
     "funding",
+    "data accessibility statement",
+    "declaration of generative ai use",
+    "author contributions",
     "acknowledgements",
     "acknowledgments",
     "references",
@@ -46,9 +51,29 @@ MAX_TOTAL_WORDS = 5000
 MAX_ABSTRACT_WORDS = 300
 MAX_HEADING_CHARS = 75
 
+UK_SPELLING_RE = re.compile(
+    r"\b(?:modelling|behaviour\w*|personalisation|harmonisation|centred|favour\w*|anonymisation|pseudonymisation|analyse\w*)\b",
+    re.I,
+)
+
+
+def strip_inline_markup(text: str) -> str:
+    def _unwrap(m: re.Match) -> str:
+        tok = m.group(0)
+        if tok.startswith("**") and tok.endswith("**"):
+            return tok[2:-2]
+        return tok[1:-1]
+
+    return INLINE_CLEAN_RE.sub(_unwrap, text)
+
 
 def count_words(text: str) -> int:
-    return len(WORD_RE.findall(text))
+    return len(WORD_RE.findall(strip_inline_markup(text)))
+
+
+def count_ms_word_est(text: str) -> int:
+    cleaned = URL_RE.sub("URLTOKEN", strip_inline_markup(text))
+    return len(WORD_RE.findall(cleaned))
 
 
 def is_section_heading(pid: str, text: str, in_references: bool) -> Tuple[bool, str]:
@@ -191,9 +216,13 @@ def parse_reference_entry(pid: str, text: str) -> Dict:
     authors_part = text[: year_match.start()].strip() if year_match else text.split(".")[0]
 
     # Determine first author surname
-    # Handle corporate author like "User Interviews"
+    # Handle corporate authors like "User Interviews" or "W3C" / "World Wide Web Consortium (W3C)"
     if authors_part.lower().startswith("user interviews"):
         first_surname = "User Interviews"
+        is_multi_author = False
+        author_count = 1
+    elif authors_part.upper().startswith("W3C") or "world wide web consortium" in authors_part.lower():
+        first_surname = "W3C"
         is_multi_author = False
         author_count = 1
     else:
@@ -217,13 +246,19 @@ def parse_reference_entry(pid: str, text: str) -> Dict:
         # Estimate author count
         if "&" in authors_part:
             # APA format: "Surname, I., Surname2, I., & Surname3, I."
-            # Count author initials patterns
             initials = re.findall(r"\b[A-Z]\.", authors_part)
             author_count = max(2, len(initials))
+        elif re.fullmatch(r"[A-ZÀ-ÿ][A-Za-zÀ-ÿ'-]+,\s+[A-Z]{1,4}\.?", authors_part.strip()):
+            # Harvard single author: "Konstantakis, M" or "Nielsen, L"
+            author_count = 1
+        elif " and " in authors_part or "," in authors_part:
+            # Harvard multi-author: "Konstantakis, M, Christodoulou, Y, ... and Caridakis, G"
+            parts_and = re.split(r"\s+and\s+", authors_part)
+            left_pairs = [c.strip() for c in parts_and[0].split(",") if c.strip()]
+            # Each author is usually "Surname, Initials" (2 chunks); fallback to >=2
+            author_count = max(2, (len(left_pairs) + 1) // 2 + (len(parts_and) - 1))
         else:
-            # Comma-separated "Surname I, Surname2 I"
-            author_chunks = [c.strip() for c in authors_part.split(",") if c.strip()]
-            author_count = len(author_chunks)
+            author_count = 1
         is_multi_author = author_count > 1
 
     has_apa_amp = "&" in authors_part
@@ -248,9 +283,9 @@ def parse_reference_entry(pid: str, text: str) -> Dict:
 # Regex for parenthetical citations and narrative citations
 # Parenthetical: (...) containing a 4-digit year (19xx or 20xx)
 PAREN_GROUP_RE = re.compile(r"\(([^()]*?\b(?:19|20)\d{2}[a-z]?\b[^()]*?)\)")
-# Narrative: e.g. "An et al. (2018)", "Nielsen (2013)", "Salminen et al. (2022)"
+# Narrative: e.g. "An et al. (2018)", "Nielsen (2013)", "Salminen et al. (2022)", "W3C (2024)"
 NARRATIVE_CITE_RE = re.compile(
-    r"\b([A-ZÀ-ÿ][A-Za-zÀ-ÿ'-]+(?:\s+(?:du|de|van|von)\s+[A-ZÀ-ÿ][A-Za-zÀ-ÿ'-]+)?(?:\s+et\s+al\.|\s+(?:and|&)\s+[A-ZÀ-ÿ][A-Za-zÀ-ÿ'-]+)?)\s*\(((?:19|20)\d{2}[a-z]?)\)"
+    r"\b((?:W3C|[A-ZÀ-ÿ][A-Za-zÀ-ÿ'-]+)(?:\s+(?:du|de|van|von)\s+[A-ZÀ-ÿ][A-Za-zÀ-ÿ'-]+)?(?:\s+et\s+al\.|\s+(?:and|&)\s+[A-ZÀ-ÿ][A-Za-zÀ-ÿ'-]+)?)\s*\(((?:19|20)\d{2}[a-z]?)\)"
 )
 
 
@@ -293,12 +328,15 @@ def extract_citations_from_paragraph(pid: str, text: str) -> List[Dict]:
         # Split multiple citations separated by semicolon
         parts = [part.strip() for part in group_content.split(";") if part.strip()]
         for part in parts:
-            # Strip leading "e.g.," / "e.g." / "see "
-            clean_part = re.sub(r"^(?:e\.g\.?,?\s*|see\s+|cf\.?\s*)", "", part, flags=re.I).strip()
-            ym = re.search(r"\b((?:19|20)\d{2}[a-z]?)\b", clean_part)
+            # Strip leading "adapted from " / "e.g.," / "see " / "cf. "
+            clean_part = re.sub(
+                r"^(?:adapted\s+from\s+|e\.g\.?,?\s*|see\s+|cf\.?\s*)", "", part, flags=re.I
+            ).strip()
+            # Match one or more comma-separated years (e.g., "Konstantakis et al. 2022a, 2022b")
+            ym = re.search(r"\b((?:19|20)\d{2}[a-z]?(?:\s*,\s*(?:19|20)\d{2}[a-z]?)*)\b", clean_part)
             if not ym:
                 continue
-            year_str = ym.group(1)
+            year_list = [y.strip() for y in ym.group(1).split(",") if y.strip()]
             author_part = clean_part[: ym.start()].strip()
             has_comma_before_year = author_part.endswith(",")
             author_str = author_part.rstrip(",").strip()
@@ -309,23 +347,26 @@ def extract_citations_from_paragraph(pid: str, text: str) -> List[Dict]:
             # Determine first author
             if author_str.lower() == "user interviews":
                 first_author = "User Interviews"
+            elif author_str.upper() == "W3C":
+                first_author = "W3C"
             else:
                 first_author = re.split(r"\s+et\s+al\.|\s+(?:and|&)\s+|,\s*", author_str)[0].strip()
-            citations.append(
-                {
-                    "pid": pid,
-                    "raw": part,
-                    "style": "parenthetical",
-                    "author_str": author_str,
-                    "first_author": first_author,
-                    "first_author_norm": normalize_surname(first_author),
-                    "year": year_str,
-                    "year_base": year_str[:4],
-                    "has_et_al": has_et_al,
-                    "has_amp": has_amp,
-                    "has_comma_before_year": has_comma_before_year,
-                }
-            )
+            for year_str in year_list:
+                citations.append(
+                    {
+                        "pid": pid,
+                        "raw": part,
+                        "style": "parenthetical",
+                        "author_str": author_str,
+                        "first_author": first_author,
+                        "first_author_norm": normalize_surname(first_author),
+                        "year": year_str,
+                        "year_base": year_str[:4],
+                        "has_et_al": has_et_al,
+                        "has_amp": has_amp,
+                        "has_comma_before_year": has_comma_before_year,
+                    }
+                )
 
     return citations
 
@@ -337,10 +378,13 @@ def generate_audit_report(mirror_path: Path, docx_path: Optional[Path], output_p
     # 1. Word counts
     section_counts = []
     body_word_total = 0
+    ms_body_word_total = 0
     abstract_words = 0
     for sec in sections:
         sec_words = sum(count_words(p["text"]) for p in sec["paragraphs"])
+        sec_ms_words = sum(count_ms_word_est(p["text"]) for p in sec["paragraphs"])
         body_word_total += sec_words
+        ms_body_word_total += sec_ms_words
         if sec["name"].lower() == "abstract":
             # Exclude the heading "Abstract" and any "Keywords:" line
             abstract_words = sum(
@@ -359,13 +403,15 @@ def generate_audit_report(mirror_path: Path, docx_path: Optional[Path], output_p
         table_counts.append((t["title"], len(t["rows"]), tw))
 
     total_words = body_word_total + table_word_total
+    ms_total_words = ms_body_word_total + table_word_total
     word_headroom = MAX_TOTAL_WORDS - total_words
+    ms_headroom = MAX_TOTAL_WORDS - ms_total_words
 
     # 2. Section headings & character lengths
     headings = []
     for sec in sections:
         if sec["heading_id"] is not None:
-            raw_h = sec["heading_text"]
+            raw_h = strip_inline_markup(sec["heading_text"])
             no_num = re.sub(r"^\d+(?:\.\d+)*\.?\s+", "", raw_h)
             headings.append(
                 {
@@ -453,6 +499,10 @@ def generate_audit_report(mirror_path: Path, docx_path: Optional[Path], output_p
             editorial_flags.append((p["id"], "Stray space inside hyphenated `pre- visit`"))
         if "PCI rule" in p["text"]:
             editorial_flags.append((p["id"], "References `PCI rule` (Peer Community In) instead of JCAA policy"))
+        if re.search(r"\btaxonomy\b", p["text"], re.I):
+            editorial_flags.append((p["id"], "Uses `taxonomy` instead of `typology`"))
+        for uk_m in UK_SPELLING_RE.finditer(p["text"]):
+            editorial_flags.append((p["id"], f"UK spelling token `{uk_m.group(0)}` (standardize to US English)"))
 
     # 4. References & Citations cross-check
     references = [parse_reference_entry(p["id"], p["text"]) for p in ref_paras]
@@ -460,12 +510,12 @@ def generate_audit_report(mirror_path: Path, docx_path: Optional[Path], output_p
     for r in references:
         ref_index[(r["first_author_norm"], r["year_base"])].append(r)
 
-    # Check alphabetical ordering of reference list
+    # Check alphabetical ordering of reference list (Harvard: single author before multi-author)
     alpha_issues = []
     prev_key = None
     prev_ref = None
     for r in references:
-        cur_key = (r["first_author_norm"], r["year_base"] or "")
+        cur_key = (r["first_author_norm"], 0 if r["author_count"] == 1 else 1, r["year"] or "")
         if prev_key is not None and cur_key < prev_key:
             alpha_issues.append(
                 f"`[{r['id']}]` {r['first_author']} ({r['year']}) appears after `[{prev_ref['id']}]` {prev_ref['first_author']} ({prev_ref['year']})"
@@ -515,7 +565,7 @@ def generate_audit_report(mirror_path: Path, docx_path: Optional[Path], output_p
                 # Multiple candidates, check if all are multi-author while citation omits et al.
                 if all(cand["author_count"] >= 3 for cand in candidates) and not c["has_et_al"] and "&" not in c["author_str"] and " and " not in c["author_str"]:
                     author_mismatch_citations.append(
-                        (c, candidates[0], f"In-text cites single surname (`{c['author_str']}`), but matching 2018/multi-author references have >=3 authors (needs `et al.` + `a`/`b`).")
+                        (c, candidates[0], f"In-text cites single surname (`{c['author_str']}`), but matching multi-author references have >=3 authors (needs `et al.` + `a`/`b`).")
                     )
 
         if c["has_amp"]:
@@ -541,8 +591,8 @@ def generate_audit_report(mirror_path: Path, docx_path: Optional[Path], output_p
         "",
         "## 1. Word Count Summary (JCAA Hard Cap: 5,000 words)",
         "",
-        f"- **Exact total word count (body + references + tables):** **{total_words:,} words**",
-        f"- **Status vs. 5,000-word hard cap:** {'PASS' if total_words <= MAX_TOTAL_WORDS else 'FAIL'} ({word_headroom:+,} words headroom)",
+        f"- **Exact total word count (`WORD_RE`, body + references + tables):** **{total_words:,} words** ({'PASS' if total_words <= MAX_TOTAL_WORDS else 'FAIL'}, {word_headroom:+,} words headroom)",
+        f"- **Estimated MS Word count (`MS_WORD_EST`, URLs counted as 1 word):** **{ms_total_words:,} words** ({'PASS' if ms_total_words <= MAX_TOTAL_WORDS else 'FAIL'}, {ms_headroom:+,} words headroom)",
         f"- **Abstract word count (`[P007]`):** **{abstract_words} words** ({'PASS' if abstract_words <= MAX_ABSTRACT_WORDS else 'FAIL'} vs. 300-word cap)",
         "",
         "| Section ID | Section | Paragraphs | Words |",
