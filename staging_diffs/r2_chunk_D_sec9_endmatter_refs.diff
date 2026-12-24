@@ -1,0 +1,84 @@
+# Round #2 Staged Diff — Chunk D: Section 9 (9.1–9.3), End Matter & Verified 20-Entry References
+
+## Structured Paragraph Outline
+- **`[P097]` + `[P059]`** (Changes `#11`, `#25`, `#33` / `D7`, `D10`, `D15`): Add `9.1 Deployment Contexts and Archaeological Operational Fit` (`58 chars`); anchor rural archaeological parks and site museums; US English `behavior`.
+- **`[P098]` + `[P093]` + `[P099]`** (Changes `#4`, `#5`, `#25`, `#34` / `D7`, Patch 3): Add `9.2 Ethical Governance, Privacy, and Fairness` (`45 chars`); split `[P093]` into two developed 4–5 sentence paragraphs — Privacy/Data Governance (pseudonymous linkage IDs, post-linkage anonymization, retention, withdrawal, GDPR Art. 9 safeguards for *Religious Seeker* affinities and diary text, decline/non-personalized fallback) and Fairness/Accessibility (fluid user-correctable personas, diversity floor, cold-start, emotion-model cultural bias, WCAG 2.2 Level AA `W3C 2024`, offline equity).
+- **`[P100]` + `[P094]` + `[P101]` + `[P095]`** (Changes `#2`, `#3`, `#21`, `#22`, `#25`, `#32`, `#33` / `D2`, `D3`, `D7`, `D15`): Add `9.3 Limitations, Future Evaluation, and Conclusion` (`50 chars`); split `[P094]` into Limitations (`[P094]`: pre-empirical status, translation/equivalence including UNIGE GEW EN/FR/DE-no-Greek, self-selection, +24h attrition, minors/GDPR Art. 8) and Future Evaluation Design (`[P101]`: primary outcome, comparator, pilot-informed power-planning rationale, `P1`/`P2` testing, mixed-effects modeling, optional GEW assessment, interdisciplinary collaboration); update `[P095]` conclusion with unified label and `typology`.
+- **`[P102–P105]`** (Changes `#12`, `#26` / `D11`, `D13`): Add `Data Accessibility Statement` (`28 chars`) pointing to Supplementary File S1, and `Declaration of Generative AI Use` (`32 chars`) accurately disclosing ChatGPT, Claude, DeepSeek, and Google Antigravity/Gemini under author direction with zero AI-generated empirical data.
+- **`[P066]`, `[P070–P071]`, `[P106]`, `[P076]`, `[P107]`** (Changes `#8`, `#28`, `#34` / `D5`, `D14`): Keep `Admad, M` verbatim in `[P066]`; disambiguate `Konstantakis et al. 2022a` (`[P071]`) and insert `Konstantakis et al. 2022b` (`[P106]`, ACUX-R, *BDCC* `6(4): 144`) after `[P070]` `Konstantakis, M (2023)` and `[P071]`; hyphenate `Royo-Vela, M and Garzón-Paredes, A-R (2023)` in `[P076]`; append `World Wide Web Consortium (W3C) (2024)` (`[P107]`). Preserve UK spellings inside verbatim published Reference titles (`Harmonisation`, `behaviour`).
+
+**Target word-count delta:** `+295w to +325w`.
+
+<<<<<<< INSERT AFTER [P058]
+=======
+[P097] 9.1 Deployment Contexts and Archaeological Operational Fit
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P059] Operationalizing a culturally contextualized matching and evaluation workflow across heritage venues requires accommodating substantial variation in technical infrastructure and visitor interaction modes. Shared mobile kiosks in high-throughput museums favor rapid, walk-up profiling and brief immediate ratings, whereas augmented and mixed-reality museum tours demand tighter coordination between adaptive content pacing and visitors' cognitive load. Research in adaptive mixed-reality heritage games shows that individual differences in cognitive processing shape players' behaviour and immersion, underscoring why adaptive delivery cannot rely on uniform interaction assumptions (Raptis, Fidas and Avouris 2018). By contrast, rural archaeological parks and low-bandwidth heritage sites impose distinct architectural requirements—such as local caching and offline-first diary capture with deferred synchronization—so that evaluation and recommendation logic degrade gracefully where continuous connectivity is unavailable.
+=======
+[P059] Operationalizing CCIM across heritage venues requires adapting both interface pacing and technical architecture to local infrastructure. Shared kiosks in high-throughput site museums favor rapid walk-up profiling and brief immediate ratings, whereas augmented and mixed-reality tours must coordinate adaptive narration with visitors' cognitive load. Empirical work on mixed-reality heritage games shows that individual differences in cognitive processing shape players' behavior and immersion, underscoring why adaptive delivery cannot rest on uniform interaction assumptions (Raptis, Fidas and Avouris 2018). Open-air archaeological parks and rural sites add further constraints—uneven signage, weather exposure, and intermittent cellular coverage—requiring local caching, pre-loaded curatorial packs, and offline-first diary capture with deferred synchronization so guidance degrades gracefully without continuous connectivity.
+>>>>>>> REVISED
+
+<<<<<<< INSERT AFTER [P059]
+=======
+[P098] 9.2 Ethical Governance, Privacy, and Fairness
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P093] Deploying socio-cultural profiling and longitudinal UX tracking also introduces substantive ethical, privacy, and fairness obligations. Aligning feedback loops with GDPR requires strict data minimization, explicit informed consent, and anonymization or pseudonymization of diary entries, while transparently managing the privacy–personalization trade-off when richer visitor disclosures promise more tailored recommendations. To guard against cultural stereotyping and exclusion, ACUX personas within CCIM must be treated as fluid, user-correctable hypotheses rather than fixed demographic labels, giving visitors transparent control to revise or opt out of persona weights at any point. Without active diversity safeguards, persona-driven matching also risks reinforcing filter bubbles that narrow cultural discovery, compounding cold-start inequity for first-time or underrepresented visitors, and introducing emotion-model cultural bias if affective categories fail to reflect local interpretive norms. Equitable heritage deployment therefore depends on WCAG 2.2+ accessibility compliance across mobile and kiosk interfaces alongside offline-capable workflows that prevent connectivity disparities from excluding visitors.
+=======
+[P093] Longitudinal profiling raises substantive privacy and data-governance obligations under the General Data Protection Regulation (GDPR). Because linking pre-visit, post-visit, and +24-hour entries requires a persistent identifier, CCIM specifies pseudonymous study IDs stored separately from contact tokens rather than claiming true anonymization during active data collection; datasets should be anonymized after linkage where research designs permit, with explicit retention limits and straightforward withdrawal or deletion controls. Because *Religious Seeker* affinities and open-ended micro-diary entries may reveal sensitive beliefs or personal circumstances potentially engaging GDPR Article 9 special-category protections, deployments require explicit, granular consent, minimal free-text guidance, and clear human-oversight procedures for de-identification prior to qualitative coding. Visitors who decline profiling or longitudinal follow-up must retain full access to a non-personalized site guide so participation remains genuinely voluntary.
+>>>>>>> REVISED
+
+<<<<<<< INSERT AFTER [P093]
+=======
+[P099] Equitable adaptation equally demands safeguards against stereotyping, homogenization, and access barriers. ACUX personas function strictly as fluid, user-correctable hypotheses rather than fixed demographic labels, allowing visitors to inspect, edit, or reset normalized weights at any stage. Pairing cold-start uniform fallback weights with the top-three diversity floor (Section 8) counters filter-bubble lock-in and reduces disadvantage for first-time or underrepresented audiences whose preferences depart from curator defaults. Because appraisal-based emotion categories may reflect uneven cultural norms, optional GEW deployments should be reviewed locally with heritage partners before interpretation. Finally, mobile and kiosk interfaces should target Web Content Accessibility Guidelines (WCAG) 2.2 Level AA conformance (W3C 2024) alongside offline-capable workflows so sensory, motor, or connectivity disparities do not exclude visitors.
+
+[P100] 9.3 Limitations, Future Evaluation, and Conclusion
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P094] As a pre-empirical contribution, CCIM has not yet undergone human-subject field trials, and its operational effectiveness, completion rates, and real-world or ecological validity remain to be established when the framework is empirically applied in live heritage settings. Future validation should therefore implement a multi-site evaluation protocol using controlled or crossover comparisons between ACUX-driven CCIM recommendations and non-persona baselines across diverse visitor cohorts. Quantitative analysis should apply mixed-effects modelling to post-visit and 24-hour UEQ-S ratings alongside systematic thematic coding of micro-diary entries, enabling empirical testing of the illustrative pre-empirical planning hypotheses outlined in Section 8 rather than treating them as expected outcomes. Subsequent phases should evaluate whether optional standard GEW deployment deepens affective insight without increasing attrition—psychometrically validating any mobile simplification before operational use—while grounding iterative refinement in sustained interdisciplinary collaboration among museum curators, heritage specialists, and HCI researchers.
+
+[P095] In conclusion, this paper introduces Culturally Contextualized Intelligent Matching (CCIM) primarily as a conceptual framework paired with a proposed low-burden methodological protocol for future empirical application in cultural heritage and tourism. By coupling the ACUX multi-persona taxonomy with phased UEQ-S screening, brief reflective micro-diaries, and an optional Geneva Emotion Wheel affective extension, CCIM establishes a structured blueprint for culturally attuned adaptation. Realizing its potential now depends on transparent, inclusive field evaluations that test both personalization utility and visitor-centered ethics under real-world conditions.
+=======
+[P094] As a pre-empirical contribution, CCIM has not undergone human-subject field trials; its matching effectiveness, completion rates, attrition dynamics, and ecological validity remain untested pending live deployment. Cross-cultural translation and measurement equivalence pose immediate methodological risks because official University of Geneva GEW documentation currently lists full validated packages with instructions only in English, French, and German, with no validated Greek instrument yet available, requiring forward–backward translation and psychometric verification before Greek or multilingual trials. Voluntary mobile studies also face self-selection toward digitally confident visitors and selective +24-hour dropout, potentially biasing post-visit comparisons unless attrition is tracked transparently. Furthermore, involving minors requires dedicated parental-consent workflows aligned with GDPR Article 8 and age-appropriate assent language rather than adult self-report assumptions.
+
+[P101] To test Research Propositions P1 and P2 rigorously, future multi-site studies should adopt controlled or crossover designs comparing context-filtered CCIM recommendations against a non-persona, static-route comparator across diverse archaeological and museum cohorts. Post-visit and +24-hour UEQ-S pragmatic and hedonic scores targeting the recommendation interface should serve as primary quantitative outcomes, analyzed via mixed-effects modeling alongside systematically coded micro-diary themes, with target sample sizes established through pilot-informed power planning based on observed variance and +24-hour retention rather than assumed effect percentages. Secondary arms can evaluate whether the optional standard GEW deepens affective insight without elevating dropout, while grounding iterative refinement in collaboration among archaeologists, museum curators, and HCI researchers.
+
+[P095] In conclusion, this paper presents Culturally Contextualized Intelligent Matching (CCIM) as a conceptual design-and-evaluation framework extending the ACUX typology and ACUX-R recommender with explicit socio-cultural matching, situational filtering, and a low-burden three-stage evaluation protocol. Pairing eight-item UEQ-S screening with reflective micro-diaries and an optional GEW add-on provides a transparent, ethically governed blueprint for archaeological and museum adaptation. Realizing its value now depends on inclusive, preregistered field trials that examine both interpretive utility and visitor-centered safeguards in practice.
+>>>>>>> REVISED
+
+<<<<<<< INSERT AFTER [P063]
+=======
+[P102] Data Accessibility Statement
+
+[P103] No empirical datasets were generated or analyzed in this conceptual study. All conceptual protocol materials—including the eight-item ACUX Likert self-identification sheet, tagging schema, worked numerical trace, micro-diary prompts, and instrument administration notes—are provided in Supplementary File S1 accompanying this submission.
+
+[P104] Declaration of Generative AI Use
+
+[P105] During the preparation and revision of this manuscript, the authors used ChatGPT, Claude, DeepSeek, and Google Antigravity/Gemini strictly as author-directed assistive tools for language refinement, structural organization, and revision-audit checks. No generative AI tool was used to generate, fabricate, or alter empirical data or research findings, and no AI system is listed as an author. All conceptual claims, citations, technical specifications, and final wording were verified and approved by the authors, who take full responsibility for the published work.
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P071] Konstantakis, M, Christodoulou, Y, Alexandridis, G, Teneketzis, A and Caridakis, G (2022) ACUX typology: A harmonisation of cultural-visitor typologies for multi-profile classification. *Digital*, 2(3): 365–378. https://doi.org/10.3390/digital2030020
+=======
+[P071] Konstantakis, M, Christodoulou, Y, Alexandridis, G, Teneketzis, A and Caridakis, G (2022a) ACUX typology: A harmonisation of cultural-visitor typologies for multi-profile classification. *Digital*, 2(3): 365–378. https://doi.org/10.3390/digital2030020
+>>>>>>> REVISED
+
+<<<<<<< INSERT AFTER [P071]
+=======
+[P106] Konstantakis, M, Christodoulou, Y, Aliprantis, J and Caridakis, G (2022b) ACUX Recommender: A mobile recommendation system for multi-profile cultural visitors based on visiting preferences classification. *Big Data and Cognitive Computing*, 6(4): 144. https://doi.org/10.3390/bdcc6040144
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P076] Royo Vela, M and Garzón Paredes, A (2023) Effects of heritage on destination image: Multi-method research based on an appraisal approach to emotional response in-situ. *Journal of Heritage Tourism*, 18(4): 531–555. https://doi.org/10.1080/1743873X.2023.2178926
+=======
+[P076] Royo-Vela, M and Garzón-Paredes, A-R (2023) Effects of heritage on destination image: Multi-method research based on an appraisal approach to emotional response in-situ. *Journal of Heritage Tourism*, 18(4): 531–555. https://doi.org/10.1080/1743873X.2023.2178926
+>>>>>>> REVISED
+
+<<<<<<< INSERT AFTER [P082]
+=======
+[P107] World Wide Web Consortium (W3C) (2024) Web Content Accessibility Guidelines (WCAG) 2.2. W3C Recommendation, 12 December 2024. Available at: https://www.w3.org/TR/WCAG22/
+>>>>>>> REVISED

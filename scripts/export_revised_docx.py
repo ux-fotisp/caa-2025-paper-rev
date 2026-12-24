@@ -46,6 +46,9 @@ UNNUMBERED_H1 = {
     "introduction",
     "conflict of interest disclosure",
     "funding",
+    "data accessibility statement",
+    "declaration of generative ai use",
+    "author contributions",
     "acknowledgements",
     "acknowledgments",
     "references",
@@ -54,7 +57,8 @@ UNNUMBERED_H1 = {
 }
 
 
-INLINE_TOKEN_RE = re.compile(r"(\*\*[^*\n]+?\*\*|\*[^*\n]+?\*|`[^`\n]+?`)")
+INLINE_TOKEN_RE = re.compile(r"(\*\*[^*\n]+?\*\*|\*[^*\n]+?\*|`[^`\n]+?`|\^[^^\n]+?\^)")
+URL_RE = re.compile(r"https?://\S+")
 
 
 def clean_inline(text: str) -> str:
@@ -70,7 +74,7 @@ def clean_inline(text: str) -> str:
 
 
 def add_formatted_paragraph(document: Document, text: str, style: str = "Normal"):
-    """Create a paragraph rendering Markdown *italic* and **bold** as Word runs while preserving URL underscores."""
+    """Create a paragraph rendering Markdown *italic*, **bold**, and ^superscript^ as Word runs while preserving URL underscores."""
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
     p = document.add_paragraph(style=style)
     pos = 0
@@ -84,6 +88,9 @@ def add_formatted_paragraph(document: Document, text: str, style: str = "Normal"
         elif tok.startswith("*") and tok.endswith("*"):
             run = p.add_run(tok[1:-1])
             run.italic = True
+        elif tok.startswith("^") and tok.endswith("^"):
+            run = p.add_run(tok[1:-1])
+            run.font.superscript = True
         else:
             p.add_run(tok[1:-1])
         pos = m.end()
@@ -368,7 +375,7 @@ def _rpr_is_bold(rpr) -> bool:
     return val not in {"0", "false", "False"}
 
 
-def _get_dominant_rpr(p_el, prefer_non_italic: bool = True):
+def _get_dominant_rpr(p_el, prefer_non_italic: bool = True, strip_color: bool = True):
     """Return a clean deepcopy of the dominant run <w:rPr> in p_el by character weight."""
     weights: Dict[str, Tuple[int, object]] = {}
     non_italic_weights: Dict[str, Tuple[int, object]] = {}
@@ -389,13 +396,17 @@ def _get_dominant_rpr(p_el, prefer_non_italic: bool = True):
     if not pool:
         pPr = p_el.find(qn("w:pPr"))
         p_rpr = pPr.find(qn("w:rPr")) if pPr is not None else None
-        return deepcopy(p_rpr) if p_rpr is not None else None
+        cloned = deepcopy(p_rpr) if p_rpr is not None else None
+    else:
+        _, best_rpr = max(pool.values(), key=lambda item: item[0])
+        cloned = deepcopy(best_rpr) if best_rpr is not None else None
 
-    _, best_rpr = max(pool.values(), key=lambda item: item[0])
-    if best_rpr is None:
+    if cloned is None:
         return None
-    cloned = deepcopy(best_rpr)
-    for tag in ("w:strike", "w:dstrike"):
+    drop_tags = ["w:strike", "w:dstrike", "w:highlight", "w:shd", "w:u", "w:vertAlign"]
+    if strip_color:
+        drop_tags.append("w:color")
+    for tag in drop_tags:
         for el in list(cloned.findall(qn(tag))):
             cloned.remove(el)
     return cloned
@@ -413,7 +424,7 @@ def _paragraph_has_bold_leadin(p_el) -> bool:
     return runs[0][0] and any((not is_b) and length > runs[0][1] for is_b, length in runs[1:])
 
 
-def _build_xml_run(text: str, base_rpr, italic: bool = False, bold: bool = False):
+def _build_xml_run(text: str, base_rpr, italic: bool = False, bold: bool = False, superscript: bool = False):
     r = OxmlElement("w:r")
     rpr = deepcopy(base_rpr) if base_rpr is not None else OxmlElement("w:rPr")
     if italic:
@@ -426,6 +437,12 @@ def _build_xml_run(text: str, base_rpr, italic: bool = False, bold: bool = False
             for el in list(rpr.findall(qn(tag))):
                 rpr.remove(el)
         rpr.append(OxmlElement("w:b"))
+    if superscript:
+        for el in list(rpr.findall(qn("w:vertAlign"))):
+            rpr.remove(el)
+        va = OxmlElement("w:vertAlign")
+        va.set(qn("w:val"), "superscript")
+        rpr.append(va)
     if len(rpr) > 0:
         r.append(rpr)
     t = OxmlElement("w:t")
@@ -451,7 +468,7 @@ def _clear_p_runs(p_el):
 
 
 def _populate_p_runs(p_el, text: str, base_rpr, preserve_step_bold: bool = False):
-    """Render text with Markdown *italic* / **bold** spans into <w:p> using base_rpr."""
+    """Render text with Markdown *italic*, **bold**, and ^superscript^ spans into <w:p> using base_rpr."""
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
     remainder = text
     if preserve_step_bold:
@@ -472,6 +489,8 @@ def _populate_p_runs(p_el, text: str, base_rpr, preserve_step_bold: bool = False
             p_el.append(_build_xml_run(tok[2:-2], base_rpr, bold=True))
         elif tok.startswith("*") and tok.endswith("*"):
             p_el.append(_build_xml_run(tok[1:-1], base_rpr, italic=True))
+        elif tok.startswith("^") and tok.endswith("^"):
+            p_el.append(_build_xml_run(tok[1:-1], base_rpr, superscript=True))
         else:
             p_el.append(_build_xml_run(tok[1:-1], base_rpr))
         pos = m.end()
@@ -493,7 +512,33 @@ def _update_cell_in_place(cell, new_text: str):
         extra_p._p.getparent().remove(extra_p._p)
 
 
-def export_from_template(markdown_path: Path, output_path: Path, source_docx: Path) -> Tuple[Document, Dict]:
+def _replace_media_in_docx(docx_path: Path, figures_dir: Optional[Path]) -> int:
+    """Replace word/media/image1.jpg / image2.jpg inside a saved DOCX if matching overrides exist."""
+    if not figures_dir or not figures_dir.is_dir():
+        return 0
+    replacements = {}
+    for fname in ("image1.jpg", "image2.jpg"):
+        override = figures_dir / fname
+        if override.is_file():
+            replacements[f"word/media/{fname}"] = override.read_bytes()
+    if not replacements:
+        return 0
+
+    tmp_path = docx_path.with_suffix(".docx.tmp")
+    with zipfile.ZipFile(docx_path, "r") as zin, zipfile.ZipFile(tmp_path, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            data = replacements.get(item.filename, zin.read(item.filename))
+            zout.writestr(item, data)
+    os.replace(tmp_path, docx_path)
+    return len(replacements)
+
+
+def export_from_template(
+    markdown_path: Path,
+    output_path: Path,
+    source_docx: Path,
+    figures_dir: Optional[Path] = None,
+) -> Tuple[Document, Dict]:
     """Clone source_docx in-place so page setup, fonts, spacing, figures, and table styles match 1:1."""
     raw_lines = markdown_path.read_text(encoding="utf-8").splitlines()
     kept_lines, trailing_tables = pre_extract_trailing_tables(raw_lines)
@@ -519,37 +564,118 @@ def export_from_template(markdown_path: Path, output_path: Path, source_docx: Pa
             para_num += 1
             orig_para_map[f"P{para_num:03d}"] = p
 
+    # Capture canonical XML style prototypes before mutating any paragraph
+    def _proto(pid_key: str):
+        el = orig_para_map[pid_key]._p
+        pPr = el.find(qn("w:pPr"))
+        pPr_copy = deepcopy(pPr) if pPr is not None else None
+        if pPr_copy is not None:
+            for np in list(pPr_copy.findall(qn("w:numPr"))):
+                pPr_copy.remove(np)
+        return pPr_copy, _get_dominant_rpr(el, prefer_non_italic=True, strip_color=True)
+
+    proto_h1_top = _proto("P013")   # 2. Research Context... (bold, non-italic, Roboto 13pt, no numPr)
+    proto_h1 = _proto("P021")       # 3. Cultural User Experience... (bold, non-italic, Roboto 13pt, spacing 280/280)
+    proto_h2 = _proto("P018")       # 2.1 Theoretical Contribution... (bold, non-italic, Roboto 11.5pt, keepNext)
+    proto_end_h1 = _proto("P060")   # Conflict of interest disclosure (bold+italic, Roboto 13pt, keepNext)
+    proto_body = _proto("P051")     # Body text (Roboto 11.5pt, firstLine=318)
+    proto_fig_cap = _proto("P057")  # Figure 2 caption (Roboto 10pt, centered/indented)
+    proto_ref = _proto("P065")      # Reference entry (clean black non-underlined Roboto 11.5pt)
+
+    # Ensure proto_end_h1 retains bold+italic run formatting (stripping any w:val="0" flags)
+    if proto_end_h1[1] is not None:
+        for tag in ("w:b", "w:bCs", "w:i", "w:iCs"):
+            for el in list(proto_end_h1[1].findall(qn(tag))):
+                proto_end_h1[1].remove(el)
+        proto_end_h1[1].append(OxmlElement("w:b"))
+        proto_end_h1[1].append(OxmlElement("w:i"))
+
     revised_pids = {pid for pid, _ in revised_entries}
     last_anchor_el = None
     last_anchor_rpr = None
+    in_references = False
 
     for pid, rev_text in revised_entries:
+        rev_clean = clean_inline(rev_text).strip()
+        is_refs_heading = pid == "P064" or rev_clean.lower() in {"references", "bibliography"}
+        if is_refs_heading:
+            in_references = True
+
         if pid in orig_para_map:
             p = orig_para_map[pid]
             p_el = p._p
             has_md_emphasis = bool(INLINE_TOKEN_RE.search(rev_text))
             orig_clean = p.text.strip()
-            rev_clean = clean_inline(rev_text).strip()
-            base_rpr = _get_dominant_rpr(p_el, prefer_non_italic=True)
+            strip_col = pid != "P001"
 
-            if orig_clean != rev_clean or has_md_emphasis:
-                had_step_bold = _paragraph_has_bold_leadin(p_el)
+            # Targeted XML repairs for inherited source-DOCX defects
+            if pid == "P009":
+                # Fix #29: strip auto-numbering <w:numPr> & match Section 2 non-italic bold H1
+                pPr = p_el.find(qn("w:pPr"))
+                if pPr is not None:
+                    for np in list(pPr.findall(qn("w:numPr"))):
+                        pPr.remove(np)
                 _clear_p_runs(p_el)
-                _populate_p_runs(p_el, rev_text, base_rpr, preserve_step_bold=had_step_bold)
+                _populate_p_runs(p_el, rev_text, proto_h1_top[1], preserve_step_bold=False)
+                base_rpr = proto_h1_top[1]
+            elif pid == "P056":
+                # Fix #20: remove bullet <w:numPr> and format as normal body paragraph
+                old_pPr = p_el.find(qn("w:pPr"))
+                if old_pPr is not None:
+                    p_el.remove(old_pPr)
+                if proto_body[0] is not None:
+                    p_el.insert(0, deepcopy(proto_body[0]))
+                _clear_p_runs(p_el)
+                _populate_p_runs(p_el, rev_text, proto_body[1], preserve_step_bold=False)
+                base_rpr = proto_body[1]
+            elif pid == "P043":
+                # Fix #30: normalize Figure 1 caption font (removes Nova Mono) & match Figure 2 lead-in
+                _clear_p_runs(p_el)
+                _populate_p_runs(p_el, rev_text, proto_fig_cap[1], preserve_step_bold=True)
+                base_rpr = proto_fig_cap[1]
+            elif in_references and not is_refs_heading:
+                # Fix #27: force clean black non-highlighted, non-underlined reference runs and paragraph-mark rPr
+                pPr = p_el.find(qn("w:pPr"))
+                if pPr is not None:
+                    p_rpr = pPr.find(qn("w:rPr"))
+                    if p_rpr is not None:
+                        for tag in ("w:highlight", "w:shd", "w:u", "w:color"):
+                            for bad in list(p_rpr.findall(qn(tag))):
+                                p_rpr.remove(bad)
+                _clear_p_runs(p_el)
+                _populate_p_runs(p_el, rev_text, proto_ref[1], preserve_step_bold=False)
+                base_rpr = proto_ref[1]
+            else:
+                base_rpr = _get_dominant_rpr(p_el, prefer_non_italic=True, strip_color=strip_col)
+                if orig_clean != rev_clean or has_md_emphasis:
+                    had_step_bold = _paragraph_has_bold_leadin(p_el)
+                    _clear_p_runs(p_el)
+                    _populate_p_runs(p_el, rev_text, base_rpr, preserve_step_bold=had_step_bold)
 
             last_anchor_el = p_el
             last_anchor_rpr = base_rpr
         else:
-            # Newly added paragraph (e.g., [P093], [P094], [P095]): clone anchor's <w:pPr> & dominant <w:rPr>
+            # Newly added paragraph (e.g., [P093..P107]): select XML prototype by structural role
             if last_anchor_el is None:
                 raise ValueError(f"Cannot insert new paragraph [{pid}] before any existing anchor paragraph.")
+            if in_references and not is_refs_heading:
+                t_pPr, t_rPr = proto_ref
+            elif NUMBERED_H2_RE.match(rev_clean) and not rev_clean.endswith(".") and len(rev_clean) < 160:
+                t_pPr, t_rPr = proto_h2
+            elif rev_clean.lower() in UNNUMBERED_H1:
+                t_pPr, t_rPr = proto_end_h1
+            elif NUMBERED_H1_RE.match(rev_clean) and not rev_clean.endswith(".") and len(rev_clean) < 160:
+                t_pPr, t_rPr = proto_h1
+            else:
+                t_pPr, t_rPr = proto_body
+
             new_p = OxmlElement("w:p")
-            anchor_pPr = last_anchor_el.find(qn("w:pPr"))
-            if anchor_pPr is not None:
-                new_p.append(deepcopy(anchor_pPr))
-            _populate_p_runs(new_p, rev_text, last_anchor_rpr, preserve_step_bold=False)
+            if t_pPr is not None:
+                new_p.append(deepcopy(t_pPr))
+            _populate_p_runs(new_p, rev_text, t_rPr, preserve_step_bold=False)
             last_anchor_el.addnext(new_p)
             last_anchor_el = new_p
+            last_anchor_rpr = t_rPr
 
     # Cleanly remove deleted paragraphs ([P038], [P083–P092]) from the XML tree
     for pid, p in orig_para_map.items():
@@ -585,11 +711,13 @@ def export_from_template(markdown_path: Path, output_path: Path, source_docx: Pa
     output_path.parent.mkdir(parents=True, exist_ok=True)
     document.save(output_path)
 
+    replaced_media = _replace_media_in_docx(output_path, figures_dir)
     embedded_figs = sum(1 for p in document.paragraphs for _ in p._p.iter(qn("wp:extent")))
     stats = {
         "paragraphs": len(document.paragraphs),
         "tables": len(document.tables),
         "images_embedded": embedded_figs,
+        "images_replaced": replaced_media,
         "styles_used": sorted({p.style.name for p in document.paragraphs if p.text.strip() and p.style}),
     }
     return document, stats
@@ -599,6 +727,12 @@ def document_word_count(document: Document) -> int:
     parts = [paragraph.text for paragraph in document.paragraphs]
     parts.extend(cell.text for table in document.tables for row in table.rows for cell in row.cells)
     return len(WORD_RE.findall("\n".join(parts)))
+
+
+def document_ms_word_est(document: Document) -> int:
+    parts = [paragraph.text for paragraph in document.paragraphs]
+    parts.extend(cell.text for table in document.tables for row in table.rows for cell in row.cells)
+    return len(WORD_RE.findall(URL_RE.sub("URLTOKEN", "\n".join(parts))))
 
 
 def main():
@@ -621,6 +755,12 @@ def main():
         type=Path,
         default=Path("inputs/original_submitted.docx"),
         help="source DOCX template for in-place formatting preservation and embedded figures",
+    )
+    parser.add_argument(
+        "--figures-dir",
+        type=Path,
+        default=Path("working/figures"),
+        help="optional directory containing updated image1.jpg / image2.jpg overrides",
     )
     parser.add_argument(
         "--preserve-template",
@@ -660,17 +800,19 @@ def main():
         parser.error("output must not overwrite inputs/original_submitted.docx")
 
     if args.preserve_template and args.source_docx and args.source_docx.is_file():
-        document, stats = export_from_template(args.markdown, args.output, args.source_docx)
+        document, stats = export_from_template(args.markdown, args.output, args.source_docx, args.figures_dir)
         mode_label = "in-place template clone"
     else:
         document, stats = export_markdown(args.markdown, args.output, args.source_docx)
         mode_label = "fresh document build"
 
     total_words = document_word_count(document)
+    ms_words = document_ms_word_est(document)
     print(f"Exported revised manuscript to {args.output} ({mode_label})")
-    print(f"Final word count: {total_words} (cap: {args.max_words})")
+    print(f"Final word count (WORD_RE): {total_words} (cap: {args.max_words})")
+    print(f"Estimated MS Word count:    {ms_words} (cap: {args.max_words})")
     print(f"Styles used: {', '.join(stats['styles_used'])}")
-    print(f"Tables: {stats['tables']} | Embedded figures: {stats['images_embedded']}")
+    print(f"Tables: {stats['tables']} | Embedded figures: {stats['images_embedded']} | Overridden media: {stats.get('images_replaced', 0)}")
 
     if args.track_diff:
         if not args.baseline.is_file():

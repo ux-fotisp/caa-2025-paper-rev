@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1041" height="586" viewBox="0 0 1041 586">
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1041" height="586" fill="#FFFFFF"/>
+
+  <!-- Box 1: Variables -->
+  <rect x="60" y="108" width="242" height="138" fill="#F2F2F2" stroke="#1A1A1A" stroke-width="1.8"/>
+  <text x="181" y="160" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="700" fill="#111111">Variables</text>
+  <text x="181" y="187" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="16.5" fill="#222222">(e.g., preferences,</text>
+  <text x="181" y="208" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="16.5" fill="#222222">cultural attributes)</text>
+
+  <!-- Box 2: ACUX Matching -->
+  <rect x="356" y="108" width="285" height="138" fill="#F2F2F2" stroke="#1A1A1A" stroke-width="1.8"/>
+  <text x="498.5" y="160" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="700" fill="#111111">ACUX Matching</text>
+  <text x="498.5" y="187" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="16.5" fill="#222222">(persona-based</text>
+  <text x="498.5" y="208" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="16.5" fill="#222222">recommendation logic)</text>
+
+  <!-- Box 3: Feedback Loop -->
+  <rect x="695" y="108" width="285" height="138" fill="#F2F2F2" stroke="#1A1A1A" stroke-width="1.8"/>
+  <text x="837.5" y="160" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="700" fill="#111111">Feedback Loop</text>
+  <text x="837.5" y="187" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="16.5" fill="#222222">(visitor responses via</text>
+  <text x="837.5" y="208" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="16.5" fill="#222222">UEQ-S / Micro-Diary)</text>
+
+  <!-- Box 4: Refined Recommendations -->
+  <rect x="303" y="358" width="403" height="118" fill="#F2F2F2" stroke="#1A1A1A" stroke-width="1.8"/>
+  <text x="504.5" y="408" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="700" fill="#111111">Refined Recommendations</text>
+  <text x="504.5" y="438" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="17" fill="#222222">(adapted content delivery)</text>
+
+  <!-- Solid forward arrows -->
+  <line x1="302" y1="177" x2="352" y2="177" stroke="#111111" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <line x1="641" y1="177" x2="691" y2="177" stroke="#111111" stroke-width="2.4" marker-end="url(#arrow)"/>
+
+  <!-- Curved arrow Box 3 bottom -> Box 4 right -->
+  <path d="M 838 246 C 838 345, 785 417, 710 417" fill="none" stroke="#111111" stroke-width="2.4" marker-end="url(#arrow)"/>
+
+  <!-- Dashed refinement arrow Box 4 left -> Box 1 bottom -->
+  <path d="M 303 417 C 225 417, 181 350, 181 250" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7,6" marker-end="url(#arrow)"/>
+
+  <!-- White-backed label over dashed arrow -->
+  <rect x="92" y="317" width="176" height="30" fill="#FFFFFF"/>
+  <text x="180" y="338" text-anchor="middle" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="600" fill="#111111">Iterative Refinement</text>
+</svg>
