@@ -3,7 +3,7 @@
 Paste Reviewer 1 and Reviewer 2 comments verbatim below. Preserve comment IDs
 and wording so proposed revisions can be traced to the original feedback.
 
-**REVIEWER** #1
+**REVIEWER** #1 by Amalia G. Sabiescu, 04 Aug 2026 08:48
 
 This is a well-argued paper that builds on the authors’ previous work on cultural experience design, recommender systems and personalisation in cultural tourism and cultural and heritage experiences more broadly.
 
@@ -27,7 +27,7 @@ Overall, the paper addresses an interesting and relevant topic and builds produc
 
 ---
 
-**REVIEWER** #2
+**REVIEWER** #2 by Anonymous reviewer, 04 Aug 2026 08:48
 
 Revision round #1 Culturally Contextualized Intelligent Matching: User Profiling Analysis and Model Development based on **ACUX** typology for Matching Personas and Evaluation of User Experience
 
