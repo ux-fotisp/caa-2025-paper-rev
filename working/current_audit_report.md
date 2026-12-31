@@ -2,48 +2,49 @@
 
 - **Source mirror:** `working/manuscript_revised.md`
 - **Source DOCX checked for strikethrough:** `inputs/original_submitted.docx`
-- **Total paragraphs indexed:** 93 (`[P001]`–`[P107]`)
+- **Total paragraphs indexed:** 100 (`[P001]`–`[P107]`)
 - **Total tables:** 2
 
 ---
 
 ## 1. Word Count Summary (JCAA Hard Cap: 5,000 words)
 
-- **Exact total word count (`WORD_RE`, body + references + tables):** **4,923 words** (PASS, +77 words headroom)
-- **Estimated MS Word count (`MS_WORD_EST`, URLs counted as 1 word):** **4,801 words** (PASS, +199 words headroom)
+- **Exact total word count (`WORD_RE`, body + references + tables):** **5,347 words** (FAIL, -347 words headroom)
+- **Estimated MS Word count (`MS_WORD_EST`, URLs counted as 1 word):** **5,201 words** (FAIL, -201 words headroom)
 - **Abstract word count (`[P007]`):** **170 words** (PASS vs. 300-word cap)
 
 | Section ID | Section | Paragraphs | Words |
 |---|---|---:|---:|
-| `P001–P005` | Front Matter (Title & Authors) | 5 | 59 |
+| `P001–P005` | Front Matter (Title & Authors) | 5 | 53 |
 | `P006` | Abstract | 3 | 190 |
-| `P009` | 1. Introduction | 4 | 281 |
-| `P013` | 2. Research Context and Rationale | 5 | 274 |
-| `P018` | 2.1 Theoretical Contribution and Scope | 3 | 186 |
-| `P021` | 3. Cultural User Experience (CUX) and User-Profiling Foundations | 6 | 441 |
-| `P028` | 4. User Personas and Context in Intelligent Matching | 5 | 309 |
-| `P034` | 5. Emotion Modeling: The Geneva Emotion Wheel as an Optional Extension | 4 | 257 |
-| `P039` | 6. ACUX Persona Profiling – Traditionalist Walk-Through | 5 | 231 |
-| `P044` | 7. Integrating UEQ-S and Micro-Diary Evaluation | 5 | 285 |
-| `P050` | 8. The CCIM Design-and-Evaluation Framework | 9 | 716 |
-| `P058` | 9. Discussion, Limitations, and Conclusion | 1 | 5 |
-| `P097` | 9.1 Deployment Contexts and Archaeological Operational Fit | 2 | 121 |
-| `P098` | 9.2 Ethical Governance, Privacy, and Fairness | 3 | 251 |
-| `P100` | 9.3 Limitations, Future Evaluation, and Conclusion | 4 | 310 |
+| `P009` | 1. Introduction | 4 | 309 |
+| `P013` | 2. Research Context and Rationale | 5 | 295 |
+| `P018` | 2.1 Theoretical Contribution and Scope | 3 | 201 |
+| `P108` | 3. Materials and Methods | 3 | 263 |
+| `P021` | 4. Cultural User Experience (CUX) and User-Profiling Foundations | 6 | 441 |
+| `P028` | 5. User Personas and Context in Intelligent Matching | 5 | 309 |
+| `P034` | 6. Emotion Modeling: The Geneva Emotion Wheel as an Optional Extension | 4 | 257 |
+| `P039` | 7. ACUX Persona Profiling – Traditionalist Walk-Through | 5 | 231 |
+| `P044` | 8. Integrating UEQ-S and Micro-Diary Evaluation | 5 | 285 |
+| `P050` | 9. The CCIM Design-and-Evaluation Framework | 9 | 716 |
+| `P058` | 10. Discussion, Limitations, and Conclusion | 1 | 5 |
+| `P097` | 10.1 Deployment Contexts and Archaeological Operational Fit | 2 | 121 |
+| `P098` | 10.2 Ethical Governance, Privacy, and Fairness | 3 | 251 |
+| `P100` | 10.3 Limitations, Future Evaluation, and Conclusion | 4 | 310 |
 | `P060` | Conflict of interest disclosure | 2 | 12 |
 | `P062` | Funding | 2 | 14 |
 | `P102` | Data Accessibility Statement | 2 | 45 |
 | `P104` | Declaration of Generative AI Use | 2 | 85 |
-| `P064` | References | 21 | 744 |
+| `P064` | References | 25 | 847 |
 | Table | Table 1 (5 rows) | — | 47 |
 | Table | Table 2 (9 rows) | — | 60 |
-| **Total** | **Complete Manuscript** | **93** | **4923** |
+| **Total** | **Complete Manuscript** | **100** | **5347** |
 
 ---
 
 ## 2. Section Headings & Character Length Audit (JCAA Cap: < 75 characters)
 
-- **Total section headings detected:** 19
+- **Total section headings detected:** 20
 - **Headings >= 75 characters (FAIL):** **0**
 - **Note:** In `inputs/original_submitted.docx`, all paragraphs use the `normal` style (headings are styled via manual bold/font size rather than Word Heading styles), so `extract_docx.py` did not prefix them with `#`.
 
@@ -53,16 +54,17 @@
 | `[P009]` | 1. Introduction | 15 | 12 | OK |
 | `[P013]` | 2. Research Context and Rationale | 33 | 30 | OK |
 | `[P018]` | 2.1 Theoretical Contribution and Scope | 38 | 34 | OK |
-| `[P021]` | 3. Cultural User Experience (CUX) and User-Profiling Foundations | 64 | 61 | OK |
-| `[P028]` | 4. User Personas and Context in Intelligent Matching | 52 | 49 | OK |
-| `[P034]` | 5. Emotion Modeling: The Geneva Emotion Wheel as an Optional Extension | 70 | 67 | OK |
-| `[P039]` | 6. ACUX Persona Profiling – Traditionalist Walk-Through | 55 | 52 | OK |
-| `[P044]` | 7. Integrating UEQ-S and Micro-Diary Evaluation | 47 | 44 | OK |
-| `[P050]` | 8. The CCIM Design-and-Evaluation Framework | 43 | 40 | OK |
-| `[P058]` | 9. Discussion, Limitations, and Conclusion | 42 | 39 | OK |
-| `[P097]` | 9.1 Deployment Contexts and Archaeological Operational Fit | 58 | 54 | OK |
-| `[P098]` | 9.2 Ethical Governance, Privacy, and Fairness | 45 | 41 | OK |
-| `[P100]` | 9.3 Limitations, Future Evaluation, and Conclusion | 50 | 46 | OK |
+| `[P108]` | 3. Materials and Methods | 24 | 21 | OK |
+| `[P021]` | 4. Cultural User Experience (CUX) and User-Profiling Foundations | 64 | 61 | OK |
+| `[P028]` | 5. User Personas and Context in Intelligent Matching | 52 | 49 | OK |
+| `[P034]` | 6. Emotion Modeling: The Geneva Emotion Wheel as an Optional Extension | 70 | 67 | OK |
+| `[P039]` | 7. ACUX Persona Profiling – Traditionalist Walk-Through | 55 | 52 | OK |
+| `[P044]` | 8. Integrating UEQ-S and Micro-Diary Evaluation | 47 | 44 | OK |
+| `[P050]` | 9. The CCIM Design-and-Evaluation Framework | 43 | 40 | OK |
+| `[P058]` | 10. Discussion, Limitations, and Conclusion | 43 | 39 | OK |
+| `[P097]` | 10.1 Deployment Contexts and Archaeological Operational Fit | 59 | 54 | OK |
+| `[P098]` | 10.2 Ethical Governance, Privacy, and Fairness | 46 | 41 | OK |
+| `[P100]` | 10.3 Limitations, Future Evaluation, and Conclusion | 51 | 46 | OK |
 | `[P060]` | Conflict of interest disclosure | 31 | 31 | OK |
 | `[P062]` | Funding | 7 | 7 | OK |
 | `[P102]` | Data Accessibility Statement | 28 | 28 | OK |
@@ -74,13 +76,13 @@
 ## 3. Structural & Guardrail Anomalies
 
 ### 3.1 Duplicate Headings
-- None (0 duplicate heading strings; however, Section 5's body text duplicates Section 4 verbatim—see 3.2 and 3.3).
+- None (0 duplicate heading strings).
 
 ### 3.2 Duplicate Body Paragraphs (Chapter 4 Duplicated in Chapter 5)
 - None.
 
-### 3.3 Missing Chapter 5 / Geneva Emotion Wheel (GEW) Content
-- Section 5 contains GEW/emotion modeling content.
+### 3.3 Missing Emotion Modeling / Geneva Emotion Wheel (GEW) Content
+- `6. Emotion Modeling: The Geneva Emotion Wheel as an Optional Extension` (`[P034]`) contains GEW/emotion modeling content.
 
 ### 3.4 Section Numbering & Roadmap Mismatches
 
@@ -94,8 +96,8 @@
 
 ## 4. In-Text Citations vs. Reference List Cross-Check
 
-- **Total in-text citation instances extracted:** 68
-- **Total entries in References section (`[P065]`–`[P092]`):** 20
+- **Total in-text citation instances extracted:** 92
+- **Total entries in References section (`[P065]`–`[P092]`):** 24
 - **Missing from Reference list:** **0** unique works (0 in-text instances)
 - **Unused Reference list entries:** **0**
 - **Author/et al. mismatches:** **0** instances

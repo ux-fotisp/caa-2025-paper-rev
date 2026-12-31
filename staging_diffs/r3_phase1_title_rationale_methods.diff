@@ -1,0 +1,164 @@
+# Round #3 (PCI Reformation) Staged Diff — Phase 1: Title, Rationale Claims, Dabbish Removal, Materials and Methods (Option A: Section 3), Cross-References & References
+
+## Structured Paragraph Outline
+- **`[P001]`** (Title replacement): Replace verbatim with *"Culturally Contextualized Intelligent Matching (CCIM): An ACUX-Based Framework for Adaptive Heritage Recommendations and User Experience Evaluation"* (`16w`).
+- **`[P010]` & `[P012]`** (Introduction rationale claim + Option A roadmap): Replace uncited deployment sentence in `[P010]` with cited historical framing (`Konstantakis and Caridakis 2020; Casillo et al. 2023; Ardissono, Kuflik and Petrelli 2012`); update `[P012]` roadmap for top-level `Section 3` (*Materials and Methods*) and shifted `Sections 4–10`.
+- **`[P014]` & `[P017]`** (Section 2 rationale echo + Dabbish removal): Tighten `[P014]` echo with `Ardissono, Kuflik and Petrelli 2012; Pavlidis 2019; Casillo et al. 2023`; replace `[P017]` workplace self-interruption (`Dabbish, Mark and González 2011`) verbatim with domain-native museum fatigue (`Bitgood 2009`) and mobile experience-sampling burden (`van Berkel, Ferreira and Kostakos 2017`).
+- **`[P019–P020]`** (Section 2.1 cold-start framing + GEW cross-reference): Replace `[P019]` uncited filtering sentence verbatim with cited cold-start / static-stereotype framing (`Ardissono, Kuflik and Petrelli 2012; Pavlidis 2019`); update `[P020]` GEW cross-reference (`Sections 5 and 7` -> `Sections 6 and 9`).
+- **`[P108–P110]`** (New `3. Materials and Methods`, `~255w`): Two cohesive 4-sentence paragraphs covering pre-empirical status and pilot-informed power planning, purposive peer-reviewed literature synthesis, selection rationale for ACUX/ACUX-R, UEQ-S, 3-stage micro-diaries, and optional 20-family GEW, deterministic rule verification on a non-empirical 6-POI trace, Zenodo S1 archive (`Pastrakis, Konstantakis and Caridakis 2026`), and manual figures / AI-editing confirmation.
+- **Downstream Heading & Cross-Reference Shifts (`Option A`, `+1` for R2 Secs `3–9` -> R3 Secs `4–10`)**:
+  - Headings: `[P021]` (`4.`), `[P028]` (`5.`), `[P034]` (`6.`), `[P039]` (`7.`), `[P044]` (`8.`), `[P050]` (`9.`), `[P058]` (`10.`), `[P097]` (`10.1`), `[P098]` (`10.2`), `[P100]` (`10.3`).
+  - Internal cross-references: `[P041]` (`Section 8` -> `Section 9`), `[P051]` (`Section 9.2` -> `Section 10.2`), `[P056]` (`Section 6` -> `Section 7`), `[P099]` (`Section 8` -> `Section 9`). (`[P045]` `Section 2` remains `Section 2`.)
+- **References (`[P069]` deleted; `[P111–P115]` inserted alphabetically)**: Remove `Dabbish, Mark and González (2011)`; add verified JCAA Harvard entries for `Ardissono, Kuflik and Petrelli (2012)`, `Bitgood (2009)`, `Konstantakis and Caridakis (2020)`, `Pastrakis, Konstantakis and Caridakis (2026)` (Zenodo S1 placeholder DOI), and `Pavlidis (2019)`.
+
+<<<<<<< ORIGINAL
+[P001] Culturally Contextualized Intelligent Matching: User Profiling Analysis and Model Development based on ACUX typology for Matching Personas and Evaluation of User Experience
+=======
+[P001] Culturally Contextualized Intelligent Matching (CCIM): An ACUX-Based Framework for Adaptive Heritage Recommendations and User Experience Evaluation
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P010] Archaeological parks, site museums, and broader cultural heritage environments feature diverse visitor profiles and layered spatial contexts that complicate adaptive system design. Some operational heritage personalization tools emphasize functional efficiency over dynamic socio-cultural and affective alignment, leaving interpretive narratives unevenly matched to audience interests. Addressing this gap, this paper introduces Culturally Contextualized Intelligent Matching (CCIM), a conceptual design-and-evaluation framework for future empirical testing. Building on the ACUX visitor-persona typology and ACUX-R recommender (Konstantakis et al. 2022a, 2022b; Konstantakis 2023), CCIM connects multi-profile archaeological curation with situational filtering and iterative UX feedback to support relevance and experiential authenticity.
+=======
+[P010] Archaeological parks, site museums, and broader cultural heritage environments feature diverse visitor profiles and layered spatial contexts that complicate adaptive system design. Although Cultural User Experience (CUX) and context-aware recommender research increasingly incorporate visitor motivations and affective cues (Konstantakis and Caridakis 2020; Casillo et al. 2023), technology-driven heritage guides have historically prioritized spatial routing, proximity, and content-delivery parameters over explicit socio-cultural alignment (Ardissono, Kuflik and Petrelli 2012). Addressing this gap, this paper introduces Culturally Contextualized Intelligent Matching (CCIM), a conceptual design-and-evaluation framework for future empirical testing. Building on the ACUX visitor-persona typology and ACUX-R recommender (Konstantakis et al. 2022a, 2022b; Konstantakis 2023), CCIM connects multi-profile archaeological curation with situational filtering and iterative UX feedback to support relevance and experiential authenticity.
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P012] This study is intentionally delimited to conceptual synthesis, matching specification, and protocol design, stopping short of software implementation or human-subject trials. That boundary supports rigorous analysis across cultural informatics, archaeological computing, human–computer interaction (HCI), and heritage UX research prior to empirical deployment. Subsequent sections present research context (Section 2), CUX profiling and context-aware matching (Sections 3–4), optional GEW emotion modeling (Section 5), an archaeological Traditionalist walk-through (Section 6), UEQ-S and micro-diary integration (Section 7), the CCIM framework (Section 8), and discussion, governance, limitations, and conclusion (Section 9).
+=======
+[P012] This study is intentionally delimited to conceptual synthesis, matching specification, and protocol design, stopping short of software implementation or human-subject trials. That boundary supports rigorous analysis across cultural informatics, archaeological computing, human–computer interaction (HCI), and heritage UX research prior to empirical deployment. Subsequent sections present research context (Section 2), materials and methods (Section 3), CUX profiling and context-aware matching (Sections 4–5), optional GEW emotion modeling (Section 6), an archaeological Traditionalist walk-through (Section 7), UEQ-S and micro-diary integration (Section 8), the CCIM framework (Section 9), and discussion, governance, limitations, and conclusion (Section 10).
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P014] Cultural heritage environments combine heterogeneous visitor profiles with dense interpretive and spatial contexts. Although Cultural User Experience (CUX) and context-aware recommender literature already address cultural, contextual, and affective dimensions of visitation (Konstantakis et al. 2022a, 2022b; Konstantakis 2023; Casillo et al. 2023), some deployed systems may still emphasize functional routing over dynamic socio-cultural alignment. This study therefore extends established CUX foundations into a unified matching-and-evaluation design tailored to heritage settings.
+=======
+[P014] Cultural heritage environments combine heterogeneous visitor profiles with dense interpretive and spatial contexts. Although Cultural User Experience (CUX) and context-aware recommender literature already address cultural, contextual, and affective dimensions of visitation (Konstantakis et al. 2022a, 2022b; Konstantakis 2023; Casillo et al. 2023), many location- and content-based heritage recommenders still decouple situational filtering from structured socio-cultural profiling and post-visit UX evaluation (Ardissono, Kuflik and Petrelli 2012; Pavlidis 2019; Casillo et al. 2023). This study therefore extends established CUX foundations into a unified matching-and-evaluation design tailored to heritage settings.
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P017] Workplace HCI research demonstrates that individuals routinely interrupt ongoing tasks alongside external distractions (Dabbish, Mark and González 2011). Used strictly as a motivating analogy, this pattern may resemble situated visitor fatigue and mobile interruptions in busy museums and archaeological sites. Heritage interfaces and evaluation instruments must consequently remain lightweight and paced to accommodate attentional limits during visitation.
+=======
+[P017] Visitor studies research on museum fatigue demonstrates that prolonged exertion, satiation, and information overload deplete finite attentional resources and reduce selectivity across a visit (Bitgood 2009), while mobile experience-sampling reviews show that frequent active prompts increase participant burden and dropout (van Berkel, Ferreira and Kostakos 2017). Heritage interfaces and evaluation instruments must therefore remain concise and paced around natural visit transitions.
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P019] This work contributes a conceptual design-and-evaluation framework awaiting empirical testing within culturally adaptive heritage systems. Grounded in ACUX, ACUX-R, and context-aware recommender research (Konstantakis et al. 2022a, 2022b; Konstantakis 2023; Casillo et al. 2023), CCIM addresses settings where systems rely mainly on demographic or behavioral filtering rather than dynamic socio-cultural alignment. Unlike cultural tourism typologies designed for static market segmentation (McKercher and du Cros 2003), CCIM operationalizes personas as adjustable variables coupled to a structured feedback loop for iterative content refinement.
+
+[P020] Integrating UEQ-S and micro-diaries balances analytical utility against respondent burden through an explicit speed-versus-granularity trade-off. The eight-item UEQ-S enables rapid post-visit and delayed screening across pragmatic and hedonic meta-dimensions while sacrificing the finer sub-scales of longer instruments (Schrepp, Hinderks and Thomaschewski 2017). Brief micro-diaries add contextualized qualitative nuance, though active mobile prompting must weigh timely recall against notification fatigue and attrition (Bolger, Davis and Rafaeli 2003; van Berkel, Ferreira and Kostakos 2017). The GEW therefore remains an optional, modular add-on for post-visit and +24-hour affective probing (Scherer 2005; Scherer et al. 2013), as detailed in Sections 5 and 7.
+=======
+[P019] This work contributes a conceptual design-and-evaluation framework awaiting empirical testing within culturally adaptive heritage systems. Extending ACUX, ACUX-R, and context-aware recommender research (Konstantakis et al. 2022a, 2022b; Konstantakis 2023; Casillo et al. 2023), CCIM targets heritage deployments where reliance on static visitor stereotypes, content similarity, or sparse behavioral logs exacerbates first-time visitor cold start and limits adaptive socio-cultural alignment (Ardissono, Kuflik and Petrelli 2012; Pavlidis 2019). Unlike cultural tourism typologies designed for static market segmentation (McKercher and du Cros 2003), CCIM operationalizes personas as adjustable variables coupled to a structured feedback loop for iterative content refinement.
+
+[P020] Integrating UEQ-S and micro-diaries balances analytical utility against respondent burden through an explicit speed-versus-granularity trade-off. The eight-item UEQ-S enables rapid post-visit and delayed screening across pragmatic and hedonic meta-dimensions while sacrificing the finer sub-scales of longer instruments (Schrepp, Hinderks and Thomaschewski 2017). Brief micro-diaries add contextualized qualitative nuance, though active mobile prompting must weigh timely recall against notification fatigue and attrition (Bolger, Davis and Rafaeli 2003; van Berkel, Ferreira and Kostakos 2017). The GEW therefore remains an optional, modular add-on for post-visit and +24-hour affective probing (Scherer 2005; Scherer et al. 2013), as detailed in Sections 6 and 9.
+>>>>>>> REVISED
+
+<<<<<<< INSERT AFTER [P020]
+=======
+[P108] 3. Materials and Methods
+
+[P109] This pre-empirical conceptual design study involves no human-subject trials or software deployment; sample sizes for future controlled field studies are reserved for pilot-informed power planning using observed UEQ-S variance and +24-hour retention. Framework formulation drew on a purposive synthesis of peer-reviewed literature across Cultural User Experience (CUX), cultural tourism typologies, heritage recommenders, museum fatigue, appraisal theory, and mobile experience sampling (McKercher and du Cros 2003; Bitgood 2009; Ardissono, Kuflik and Petrelli 2012; Pavlidis 2019; Konstantakis and Caridakis 2020; Casillo et al. 2023). Component selection balanced analytical depth against visitor burden by extending the eight-persona ACUX typology and ACUX-R recommender (Konstantakis et al. 2022a, 2022b; Konstantakis 2023) while pairing the eight-item UEQ-S (Schrepp, Hinderks and Thomaschewski 2017) with pre-visit, post-visit, and +24-hour micro-diaries (Bolger, Davis and Rafaeli 2003; van Berkel, Ferreira and Kostakos 2017). To avoid pre-visit fatigue while enabling finer affective probing, the 20-family Geneva Emotion Wheel (GEW) was included strictly as an optional post-visit and +24-hour module (Scherer 2005; Scherer et al. 2013).
+
+[P110] Internal mathematical consistency—spanning five-point Likert normalization, uniform cold-start fallback, hard situational filtering, top-three diversity-floor substitution, and bounded ±0.10 updates—was verified deterministically on a non-empirical six-POI archaeological trace. Complete replicable instruments, curatorial tagging schemas, prompts, and worked calculations are archived in Supplementary File S1 on Zenodo (Pastrakis, Konstantakis and Caridakis 2026). All conceptual rules, equations, and schematic diagrams (Figures 1–2) were manually designed and verified by the authors without AI figure or data generation. Generative AI tools assisted strictly with author-supervised language editing and consistency checks (see Declaration of Generative AI Use).
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P021] 3. Cultural User Experience (CUX) and User-Profiling Foundations
+=======
+[P021] 4. Cultural User Experience (CUX) and User-Profiling Foundations
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P028] 4. User Personas and Context in Intelligent Matching
+=======
+[P028] 5. User Personas and Context in Intelligent Matching
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P034] 5. Emotion Modeling: The Geneva Emotion Wheel as an Optional Extension
+=======
+[P034] 6. Emotion Modeling: The Geneva Emotion Wheel as an Optional Extension
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P039] 6. ACUX Persona Profiling – Traditionalist Walk-Through
+=======
+[P039] 7. ACUX Persona Profiling – Traditionalist Walk-Through
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P041] In this scenario, Traditionalist-leaning profiling captures affinities for community heritage, preservation practices, local language cues, and less congested zones. Applying CCIM's context filters (Section 8), when a visitor with elevated Traditionalist and Archaeologist weights arrives with 90 minutes available during peak midday crowding, the system down-ranks congested monumental stops and elevates shaded workshop remains, epigraphic case labels, and curator notes on traditional masonry restoration. A secondary diversity slot still surfaces one concise monumental overview so multi-zone spatial orientation and discovery remain intact.
+=======
+[P041] In this scenario, Traditionalist-leaning profiling captures affinities for community heritage, preservation practices, local language cues, and less congested zones. Applying CCIM's context filters (Section 9), when a visitor with elevated Traditionalist and Archaeologist weights arrives with 90 minutes available during peak midday crowding, the system down-ranks congested monumental stops and elevates shaded workshop remains, epigraphic case labels, and curator notes on traditional masonry restoration. A secondary diversity slot still surfaces one concise monumental overview so multi-zone spatial orientation and discovery remain intact.
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P044] 7. Integrating UEQ-S and Micro-Diary Evaluation
+=======
+[P044] 8. Integrating UEQ-S and Micro-Diary Evaluation
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P050] 8. The CCIM Design-and-Evaluation Framework
+
+[P051] This section specifies CCIM as a conceptual design-and-evaluation framework combining a transparent socio-cultural matching mechanism with a three-stage evaluation protocol awaiting empirical testing in heritage settings. Across pre-visit, post-visit, and +24-hour phases, the protocol sequences ACUX profiling and micro-diaries prior to entry, followed by UEQ-S, micro-diaries, and the optional GEW add-on afterward (Figure 2). Intended for mobile deployment, the workflow embeds GDPR-aligned safeguards including data minimization, explicit informed consent, pseudonymization during longitudinal linkage, and user-correctable profiles (Section 9.2).
+=======
+[P050] 9. The CCIM Design-and-Evaluation Framework
+
+[P051] This section specifies CCIM as a conceptual design-and-evaluation framework combining a transparent socio-cultural matching mechanism with a three-stage evaluation protocol awaiting empirical testing in heritage settings. Across pre-visit, post-visit, and +24-hour phases, the protocol sequences ACUX profiling and micro-diaries prior to entry, followed by UEQ-S, micro-diaries, and the optional GEW add-on afterward (Figure 2). Intended for mobile deployment, the workflow embeds GDPR-aligned safeguards including data minimization, explicit informed consent, pseudonymization during longitudinal linkage, and user-correctable profiles (Section 10.2).
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P056] Two recent heritage studies clarify CCIM's complementary positioning and design inputs. From the evaluation by Othman et al. (2024) of a cultural heritage progressive web app (N = 239) using a hybrid full UEQ and Importance–Performance Analysis (IPA), CCIM retains the value of pairing structured UX diagnostics with actionable prioritization while compressing the survey instrument to UEQ-S plus micro-diaries to lower mobile visit burden. Similarly, three museum mixed-reality case studies for intangible cultural heritage reported by Vosinakis and Koutsabasis (2025) inform how adaptive interpretive layers can operate alongside spatial exhibits and curatorial workflows, illustrating concrete environments—alongside the archaeological park scenario in Section 6—where CCIM's matching and evaluation cycle can later be embedded.
+=======
+[P056] Two recent heritage studies clarify CCIM's complementary positioning and design inputs. From the evaluation by Othman et al. (2024) of a cultural heritage progressive web app (N = 239) using a hybrid full UEQ and Importance–Performance Analysis (IPA), CCIM retains the value of pairing structured UX diagnostics with actionable prioritization while compressing the survey instrument to UEQ-S plus micro-diaries to lower mobile visit burden. Similarly, three museum mixed-reality case studies for intangible cultural heritage reported by Vosinakis and Koutsabasis (2025) inform how adaptive interpretive layers can operate alongside spatial exhibits and curatorial workflows, illustrating concrete environments—alongside the archaeological park scenario in Section 7—where CCIM's matching and evaluation cycle can later be embedded.
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P058] 9. Discussion, Limitations, and Conclusion
+
+[P097] 9.1 Deployment Contexts and Archaeological Operational Fit
+=======
+[P058] 10. Discussion, Limitations, and Conclusion
+
+[P097] 10.1 Deployment Contexts and Archaeological Operational Fit
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P098] 9.2 Ethical Governance, Privacy, and Fairness
+=======
+[P098] 10.2 Ethical Governance, Privacy, and Fairness
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P099] Equitable adaptation equally demands safeguards against stereotyping, homogenization, and access barriers. ACUX personas function strictly as fluid, user-correctable hypotheses rather than fixed demographic labels, allowing visitors to inspect, edit, or reset normalized weights at any stage. Pairing cold-start uniform fallback weights with the top-three diversity floor (Section 8) counters filter-bubble lock-in and reduces disadvantage for first-time or underrepresented audiences whose preferences depart from curator defaults. Because appraisal-based emotion categories may reflect uneven cultural norms, optional GEW deployments should be reviewed locally with heritage partners before interpretation. Finally, mobile and kiosk interfaces should target Web Content Accessibility Guidelines (WCAG) 2.2 Level AA conformance (W3C 2024) alongside offline-capable workflows so sensory, motor, or connectivity disparities do not exclude visitors.
+
+[P100] 9.3 Limitations, Future Evaluation, and Conclusion
+=======
+[P099] Equitable adaptation equally demands safeguards against stereotyping, homogenization, and access barriers. ACUX personas function strictly as fluid, user-correctable hypotheses rather than fixed demographic labels, allowing visitors to inspect, edit, or reset normalized weights at any stage. Pairing cold-start uniform fallback weights with the top-three diversity floor (Section 9) counters filter-bubble lock-in and reduces disadvantage for first-time or underrepresented audiences whose preferences depart from curator defaults. Because appraisal-based emotion categories may reflect uneven cultural norms, optional GEW deployments should be reviewed locally with heritage partners before interpretation. Finally, mobile and kiosk interfaces should target Web Content Accessibility Guidelines (WCAG) 2.2 Level AA conformance (W3C 2024) alongside offline-capable workflows so sensory, motor, or connectivity disparities do not exclude visitors.
+
+[P100] 10.3 Limitations, Future Evaluation, and Conclusion
+>>>>>>> REVISED
+
+<<<<<<< INSERT AFTER [P066]
+=======
+[P111] Ardissono, L, Kuflik, T and Petrelli, D (2012) Personalization in cultural heritage: The road travelled and the one ahead. *User Modeling and User-Adapted Interaction*, 22(1–2): 73–99. https://doi.org/10.1007/s11257-011-9104-x
+
+[P112] Bitgood, S (2009) Museum fatigue: A critical review. *Visitor Studies*, 12(2): 93–111. https://doi.org/10.1080/10645570903203406
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+[P069] Dabbish, L, Mark, G and González, VM (2011) Why do I keep interrupting myself? Environment, habit and self-interruption. In: *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '11)*, pp. 3127–3130. ACM. https://doi.org/10.1145/1978942.1979405
+=======
+[DELETE]
+>>>>>>> REVISED
+
+<<<<<<< INSERT AFTER [P070]
+=======
+[P113] Konstantakis, M and Caridakis, G (2020) Adding culture to UX: UX research methodologies and applications in cultural heritage. *ACM Journal on Computing and Cultural Heritage*, 13(1): 1–17. https://doi.org/10.1145/3354002
+>>>>>>> REVISED
+
+<<<<<<< INSERT AFTER [P074]
+=======
+[P114] Pastrakis, F, Konstantakis, M and Caridakis, G (2026) Supplementary File S1: CCIM conceptual matching and three-stage longitudinal UX protocol. *Zenodo*. https://doi.org/10.5281/zenodo.XXXXXXX
+
+[P115] Pavlidis, G (2019) Recommender systems, cultural heritage applications, and the way forward. *Journal of Cultural Heritage*, 35: 183–196. https://doi.org/10.1016/j.culher.2018.06.003
+>>>>>>> REVISED

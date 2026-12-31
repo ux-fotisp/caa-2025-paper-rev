@@ -447,8 +447,11 @@ def generate_audit_report(mirror_path: Path, docx_path: Optional[Path], output_p
             para_text_map[norm_p].append(p)
     duplicate_paragraphs = [plist for plist in para_text_map.values() if len(plist) > 1]
 
-    # 3c. Chapter 5 / GEW check
-    sec5 = next((s for s in sections if s["name"].startswith("5.")), None)
+    # 3c. Emotion Modeling / GEW section check (Section 5 in R2; Section 6 when Section 3 is Materials and Methods)
+    sec5 = next(
+        (s for s in sections if re.search(r"\b(?:emotion|geneva emotion wheel)\b", s["name"], re.I)),
+        next((s for s in sections if s["name"].startswith("5.")), None),
+    )
     sec5_body = " ".join(p["text"] for p in sec5["paragraphs"][1:]) if sec5 else ""
     sec5_has_gew = bool(re.search(r"\b(geneva emotion wheel|gew|scherer)\b", sec5_body, re.I))
 
@@ -641,7 +644,7 @@ def generate_audit_report(mirror_path: Path, docx_path: Optional[Path], output_p
             ids = ", ".join(f"`[{h['id']}]`" for h in hlist)
             lines.append(f"- **Duplicate heading** `{k}` at {ids}")
     else:
-        lines.append("- None (0 duplicate heading strings; however, Section 5's body text duplicates Section 4 verbatim—see 3.2 and 3.3).")
+        lines.append("- None (0 duplicate heading strings).")
     lines.append("")
 
     lines.append("### 3.2 Duplicate Body Paragraphs (Chapter 4 Duplicated in Chapter 5)")
@@ -655,15 +658,15 @@ def generate_audit_report(mirror_path: Path, docx_path: Optional[Path], output_p
         lines.append("- None.")
     lines.append("")
 
-    lines.append("### 3.3 Missing Chapter 5 / Geneva Emotion Wheel (GEW) Content")
+    lines.append("### 3.3 Missing Emotion Modeling / Geneva Emotion Wheel (GEW) Content")
     if sec5 is None:
-        lines.append("- **CRITICAL:** Section 5 heading not found.")
+        lines.append("- **CRITICAL:** Emotion Modeling / GEW section heading not found.")
     elif not sec5_has_gew:
         lines.append(
-            f"- **CRITICAL:** Section 5 (`[{sec5['heading_id']}]` *{sec5['name']}*) contains **0 mentions** of the Geneva Emotion Wheel, GEW, or Scherer. Its 4 body paragraphs (`[P035]`–`[P038]`) are a verbatim copy-paste of Section 4 (`[P029]`–`[P032]`)."
+            f"- **CRITICAL:** `{sec5['name']}` (`[{sec5['heading_id']}]`) contains **0 mentions** of the Geneva Emotion Wheel, GEW, or Scherer."
         )
     else:
-        lines.append("- Section 5 contains GEW/emotion modeling content.")
+        lines.append(f"- `{sec5['name']}` (`[{sec5['heading_id']}]`) contains GEW/emotion modeling content.")
     lines.append("")
 
     lines.append("### 3.4 Section Numbering & Roadmap Mismatches")
