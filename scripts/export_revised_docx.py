@@ -47,6 +47,7 @@ UNNUMBERED_H1 = {
     "conflict of interest disclosure",
     "funding",
     "data accessibility statement",
+    "data, scripts, code, and supplementary information availability",
     "declaration of generative ai use",
     "author contributions",
     "acknowledgements",

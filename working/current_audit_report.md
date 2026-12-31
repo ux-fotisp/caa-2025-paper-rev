@@ -2,51 +2,52 @@
 
 - **Source mirror:** `working/manuscript_revised.md`
 - **Source DOCX checked for strikethrough:** `inputs/original_submitted.docx`
-- **Total paragraphs indexed:** 111 (`[P001]`–`[P107]`)
+- **Total paragraphs indexed:** 106 (`[P001]`–`[P107]`)
 - **Total tables:** 2
 
 ---
 
 ## 1. Word Count Summary (JCAA Hard Cap: 5,000 words)
 
-- **Exact total word count (`WORD_RE`, body + references + tables):** **6,741 words** (FAIL, -1,741 words headroom)
-- **Estimated MS Word count (`MS_WORD_EST`, URLs counted as 1 word):** **6,576 words** (FAIL, -1,576 words headroom)
-- **Abstract word count (`[P007]`):** **170 words** (PASS vs. 300-word cap)
+- **Exact total word count (`WORD_RE`, body + references + tables):** **5,948 words** (FAIL, -948 words headroom)
+- **Estimated MS Word count (`MS_WORD_EST`, URLs counted as 1 word):** **5,783 words** (FAIL, -783 words headroom)
+- **Abstract word count (`[P007]`):** **150 words** (PASS vs. 300-word cap)
 
 | Section ID | Section | Paragraphs | Words |
 |---|---|---:|---:|
 | `P001–P005` | Front Matter (Title & Authors) | 5 | 53 |
-| `P006` | Abstract | 3 | 190 |
-| `P009` | 1. Introduction | 4 | 309 |
-| `P013` | 2. Research Context and Rationale | 5 | 295 |
-| `P018` | 2.1 Theoretical Contribution and Scope | 3 | 201 |
-| `P108` | 3. Materials and Methods | 3 | 263 |
-| `P021` | 4. Cultural User Experience (CUX) and User-Profiling Foundations | 6 | 441 |
-| `P028` | 5. User Personas and Context in Intelligent Matching | 7 | 498 |
-| `P034` | 6. Emotion Modeling: The Geneva Emotion Wheel as an Optional Extension | 4 | 257 |
-| `P039` | 7. ACUX Persona Profiling – Traditionalist Walk-Through | 5 | 231 |
-| `P044` | 8. Integrating UEQ-S and Micro-Diary Evaluation | 5 | 285 |
-| `P050` | 9. The CCIM Design-and-Evaluation Framework | 7 | 522 |
-| `P121` | 9.1 Formal Deterministic Matching and Refinement Rules | 5 | 523 |
-| `P126` | 9.2 Hypothetical Six-POI Archaeological Park Worked Example | 3 | 458 |
+| `P006` | Abstract | 3 | 170 |
+| `P009` | 1. Introduction | 4 | 261 |
+| `P013` | 2. Research Context and Rationale | 4 | 252 |
+| `P018` | 2.1 Theoretical Contribution and Scope | 3 | 190 |
+| `P108` | 3. Materials and Methods | 3 | 214 |
+| `P021` | 4. Cultural User Experience (CUX) and User-Profiling Foundations | 4 | 267 |
+| `P028` | 5. User Personas and Context in Intelligent Matching | 6 | 337 |
+| `P034` | 6. Emotion Modeling: The Geneva Emotion Wheel as an Optional Extension | 3 | 199 |
+| `P039` | 7. ACUX Persona Profiling – Traditionalist Walk-Through | 4 | 213 |
+| `P044` | 8. Integrating UEQ-S and Micro-Diary Evaluation | 4 | 206 |
+| `P050` | 9. The CCIM Design-and-Evaluation Framework | 7 | 465 |
+| `P121` | 9.1 Formal Deterministic Matching and Refinement Rules | 5 | 496 |
+| `P126` | 9.2 Hypothetical Six-POI Archaeological Park Worked Example | 3 | 453 |
 | `P058` | 10. Discussion, Limitations, and Conclusion | 1 | 5 |
-| `P097` | 10.1 Deployment Contexts and Archaeological Operational Fit | 2 | 121 |
-| `P098` | 10.2 Ethical Governance, Privacy, and Fairness | 3 | 251 |
-| `P100` | 10.3 Limitations, Future Evaluation, and Conclusion | 4 | 310 |
-| `P060` | Conflict of interest disclosure | 2 | 12 |
+| `P097` | 10.1 Deployment Contexts and Archaeological Operational Fit | 2 | 94 |
+| `P098` | 10.2 Ethical Governance, Privacy, and Fairness | 3 | 204 |
+| `P100` | 10.3 Limitations, Future Evaluation, and Conclusion | 4 | 288 |
+| `P129` | Acknowledgements | 2 | 35 |
+| `P060` | Conflict of interest disclosure | 2 | 20 |
 | `P062` | Funding | 2 | 14 |
-| `P102` | Data Accessibility Statement | 2 | 45 |
+| `P102` | Data, scripts, code, and supplementary information availability | 2 | 56 |
 | `P104` | Declaration of Generative AI Use | 2 | 85 |
-| `P064` | References | 28 | 975 |
+| `P064` | References | 28 | 974 |
 | Table | Table 1 (6 rows) | — | 337 |
 | Table | Table 2 (9 rows) | — | 60 |
-| **Total** | **Complete Manuscript** | **111** | **6741** |
+| **Total** | **Complete Manuscript** | **106** | **5948** |
 
 ---
 
 ## 2. Section Headings & Character Length Audit (JCAA Cap: < 75 characters)
 
-- **Total section headings detected:** 22
+- **Total section headings detected:** 23
 - **Headings >= 75 characters (FAIL):** **0**
 - **Note:** In `inputs/original_submitted.docx`, all paragraphs use the `normal` style (headings are styled via manual bold/font size rather than Word Heading styles), so `extract_docx.py` did not prefix them with `#`.
 
@@ -69,9 +70,10 @@
 | `[P097]` | 10.1 Deployment Contexts and Archaeological Operational Fit | 59 | 54 | OK |
 | `[P098]` | 10.2 Ethical Governance, Privacy, and Fairness | 46 | 41 | OK |
 | `[P100]` | 10.3 Limitations, Future Evaluation, and Conclusion | 51 | 46 | OK |
+| `[P129]` | Acknowledgements | 16 | 16 | OK |
 | `[P060]` | Conflict of interest disclosure | 31 | 31 | OK |
 | `[P062]` | Funding | 7 | 7 | OK |
-| `[P102]` | Data Accessibility Statement | 28 | 28 | OK |
+| `[P102]` | Data, scripts, code, and supplementary information availability | 63 | 63 | OK |
 | `[P104]` | Declaration of Generative AI Use | 32 | 32 | OK |
 | `[P064]` | References | 10 | 10 | OK |
 
