@@ -9,7 +9,7 @@
       "George Caridakis"
     ],
     "affiliation": "Department of Cultural Technology and Communication, University of the Aegean, 81100 Mytilene, Greece",
-    "supplementary_doi_placeholder": "https://doi.org/[INSERT ZENODO DOI]",
+    "supplementary_doi": "https://doi.org/10.5281/zenodo.17099756",
     "license": "CC-BY-4.0"
   },
   "scenario_constraints": {

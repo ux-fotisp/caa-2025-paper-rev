@@ -399,15 +399,18 @@ def main() -> int:
     assert para_map.get("P102") == "Data, scripts, code, and supplementary information availability", (
         f"Availability heading mismatch: {para_map.get('P102')!r}"
     )
-    assert "https://doi.org/[INSERT ZENODO DOI]" in para_map.get("P103", "") and "(Pastrakis, Konstantakis and Caridakis 2026)" in para_map.get("P103", ""), (
-        "Availability body [P103] missing Zenodo DOI placeholder or citation"
+    assert "[INSERT ZENODO DOI]" not in raw_r3, "Unresolved [INSERT ZENODO DOI] placeholder remains in manuscript!"
+    assert "https://doi.org/10.5281/zenodo.17099756" in para_map.get("P103", "") and "(Pastrakis, Konstantakis and Caridakis 2026)" in para_map.get("P103", ""), (
+        "Availability body [P103] missing Zenodo DOI 10.5281/zenodo.17099756 or citation"
     )
-    assert "https://doi.org/[INSERT ZENODO DOI]" in para_map.get("P114", ""), (
-        "Reference [P114] Zenodo DOI placeholder out of sync with [P103]"
+    assert "https://doi.org/10.5281/zenodo.17099756" in para_map.get("P114", ""), (
+        "Reference [P114] Zenodo DOI out of sync with [P103]"
     )
-    assert "Figures 1–2 were manually designed by the authors" in para_map.get("P105", "") and "Section 3" in para_map.get("P105", ""), (
-        "GenAI declaration [P105] missing manual-figures confirmation or Section 3 cross-reference"
-    )
+    assert (
+        "DeepSeek, Google Gemini, Claude (Anthropic), and Perplexity" in para_map.get("P105", "")
+        and "Figures 1–2 were manually designed by the authors" in para_map.get("P105", "")
+        and "Section 3" in para_map.get("P105", "")
+    ), "GenAI declaration [P105] missing updated AI tools list, manual-figures confirmation, or Section 3 cross-reference"
 
     print(f"  Total in-text + table citation instances verified: {cite_count}")
     print(f"  Total Reference entries verified:                  {len(ref_keys)} (27/27 reciprocal 1:1 match)")

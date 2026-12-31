@@ -152,11 +152,11 @@
 
 [P102] Data, scripts, code, and supplementary information availability
 
-[P103] No empirical datasets were generated or analyzed in this conceptual study. Supplementary File S1 (containing the eight-item ACUX Likert sheet, curatorial tagging schema, deterministic rules, hypothetical six-POI trace, micro-diary prompts, and administration notes) is archived on Zenodo at https://doi.org/[INSERT ZENODO DOI] (Pastrakis, Konstantakis and Caridakis 2026).
+[P103] No empirical datasets were generated or analyzed in this conceptual study. Supplementary File S1 (containing the eight-item ACUX Likert sheet, curatorial tagging schema, deterministic rules, hypothetical six-POI trace, micro-diary prompts, and administration notes) is archived on Zenodo at https://doi.org/10.5281/zenodo.17099756 (Pastrakis, Konstantakis and Caridakis 2026).
 
 [P104] Declaration of Generative AI Use
 
-[P105] Consistent with Section 3 (Materials and Methods), the authors used ChatGPT, Claude, DeepSeek, and Google Antigravity/Gemini strictly for author-directed language editing, structural organization, and consistency checks. No generative AI tool was used to generate, fabricate, or alter empirical data, research findings, or any figures or illustrations (Figures 1–2 were manually designed by the authors), and no AI system is an author. The authors verified all claims, citations, equations, and final wording and take full responsibility for the article.
+[P105] Consistent with Section 3 (Materials and Methods), the authors used DeepSeek, Google Gemini, Claude (Anthropic), and Perplexity strictly for author-directed language editing, structural organization, and consistency checks. No generative AI tool was used to generate, fabricate, or alter empirical data, research findings, or any figures or illustrations (Figures 1–2 were manually designed by the authors), and no AI system is an author. The authors verified all claims, citations, equations, and final wording and take full responsibility for the article.
 
 [P064] References
 
@@ -188,7 +188,7 @@
 
 [P074] Othman, MK, Norman Anuar, N, Barawi, MH, Yahya, ASA-H and Abdul Manaf, AA (2024) A comprehensive user experience analysis of cultural heritage progressive web app using a hybrid UEQ-IPA approach. *ACM Journal on Computing and Cultural Heritage*, 17(2): 1–19. https://doi.org/10.1145/3647998
 
-[P114] Pastrakis, F, Konstantakis, M and Caridakis, G (2026) Supplementary File S1: CCIM conceptual matching and three-stage longitudinal UX protocol. *Zenodo*. https://doi.org/[INSERT ZENODO DOI]
+[P114] Pastrakis, F, Konstantakis, M and Caridakis, G (2026) Supplementary File S1: CCIM conceptual matching and three-stage longitudinal UX protocol. *Zenodo*. https://doi.org/10.5281/zenodo.17099756
 
 [P115] Pavlidis, G (2019) Recommender systems, cultural heritage applications, and the way forward. *Journal of Cultural Heritage*, 35: 183–196. https://doi.org/10.1016/j.culher.2018.06.003
 

@@ -3,7 +3,7 @@
 - **Baseline:** `working/manuscript_revised_r2.md`
 - **Revised:** `working/manuscript_revised.md`
 - **Paragraphs modified:** 48 | **Added:** 23 | **Removed:** 10
-- **Raw Markdown word delta:** 5,025 -> 6,095 (+1,070)
+- **Raw Markdown word delta:** 5,025 -> 6,097 (+1,072)
 
 ## Paragraph-Level Changes
 
@@ -363,14 +363,14 @@
 ```diff
 @@ -1 +1 @@
 -No empirical datasets were generated or analyzed in this conceptual study. All conceptual protocol materials—including the eight-item ACUX Likert self-identification sheet, tagging schema, worked numerical trace, micro-diary prompts, and instrument administration notes—are provided in Supplementary File S1 accompanying this submission.
-+No empirical datasets were generated or analyzed in this conceptual study. Supplementary File S1 (containing the eight-item ACUX Likert sheet, curatorial tagging schema, deterministic rules, hypothetical six-POI trace, micro-diary prompts, and administration notes) is archived on Zenodo at https://doi.org/[INSERT ZENODO DOI] (Pastrakis, Konstantakis and Caridakis 2026).
++No empirical datasets were generated or analyzed in this conceptual study. Supplementary File S1 (containing the eight-item ACUX Likert sheet, curatorial tagging schema, deterministic rules, hypothetical six-POI trace, micro-diary prompts, and administration notes) is archived on Zenodo at https://doi.org/10.5281/zenodo.17099756 (Pastrakis, Konstantakis and Caridakis 2026).
 ```
 
 ### `[P105]` MODIFIED
 ```diff
 @@ -1 +1 @@
 -During the preparation and revision of this manuscript, the authors used ChatGPT, Claude, DeepSeek, and Google Antigravity/Gemini strictly as author-directed assistive tools for language refinement, structural organization, and revision-audit checks. No generative AI tool was used to generate, fabricate, or alter empirical data or research findings, and no AI system is listed as an author. All conceptual claims, citations, technical specifications, and final wording were verified and approved by the authors, who take full responsibility for the published work.
-+Consistent with Section 3 (Materials and Methods), the authors used ChatGPT, Claude, DeepSeek, and Google Antigravity/Gemini strictly for author-directed language editing, structural organization, and consistency checks. No generative AI tool was used to generate, fabricate, or alter empirical data, research findings, or any figures or illustrations (Figures 1–2 were manually designed by the authors), and no AI system is an author. The authors verified all claims, citations, equations, and final wording and take full responsibility for the article.
++Consistent with Section 3 (Materials and Methods), the authors used DeepSeek, Google Gemini, Claude (Anthropic), and Perplexity strictly for author-directed language editing, structural organization, and consistency checks. No generative AI tool was used to generate, fabricate, or alter empirical data, research findings, or any figures or illustrations (Figures 1–2 were manually designed by the authors), and no AI system is an author. The authors verified all claims, citations, equations, and final wording and take full responsibility for the article.
 ```
 
 ### `[P108]` ADDED
@@ -392,7 +392,7 @@
 - **Revised:** Konstantakis, M and Caridakis, G (2020) Adding culture to UX: UX research methodologies and applications in cultural heritage. *ACM Journal on Computing and Cultural Heritage*, 13(1): 1–17. https://doi.org/10.1145/3354002
 
 ### `[P114]` ADDED
-- **Revised:** Pastrakis, F, Konstantakis, M and Caridakis, G (2026) Supplementary File S1: CCIM conceptual matching and three-stage longitudinal UX protocol. *Zenodo*. https://doi.org/[INSERT ZENODO DOI]
+- **Revised:** Pastrakis, F, Konstantakis, M and Caridakis, G (2026) Supplementary File S1: CCIM conceptual matching and three-stage longitudinal UX protocol. *Zenodo*. https://doi.org/10.5281/zenodo.17099756
 
 ### `[P115]` ADDED
 - **Revised:** Pavlidis, G (2019) Recommender systems, cultural heritage applications, and the way forward. *Journal of Cultural Heritage*, 35: 183–196. https://doi.org/10.1016/j.culher.2018.06.003

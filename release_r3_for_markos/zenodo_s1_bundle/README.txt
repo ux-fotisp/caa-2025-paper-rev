@@ -18,7 +18,7 @@ Authors:
   81100 Mytilene, Greece
 
 Archive DOI:
-  https://doi.org/[INSERT ZENODO DOI]
+  https://doi.org/10.5281/zenodo.17099756
 
 License:
   Creative Commons Attribution 4.0 International (CC-BY 4.0)
@@ -77,7 +77,7 @@ SUGGESTED CITATION (HARVARD STYLE — MATCHING MANUSCRIPT)
 --------------------------------------------------------------------------------
 Pastrakis, F, Konstantakis, M and Caridakis, G (2026) Supplementary File S1:
 CCIM conceptual matching and three-stage longitudinal UX protocol. Zenodo.
-https://doi.org/[INSERT ZENODO DOI]
+https://doi.org/10.5281/zenodo.17099756
 
 --------------------------------------------------------------------------------
 SUGGESTED CITATION (BIBTEX)
@@ -87,7 +87,7 @@ SUGGESTED CITATION (BIBTEX)
   title        = {{Supplementary File S1: CCIM Conceptual Matching and Three-Stage Longitudinal UX Protocol}},
   year         = {2026},
   publisher    = {Zenodo},
-  doi          = {[INSERT ZENODO DOI]},
-  url          = {https://doi.org/[INSERT ZENODO DOI]},
+  doi          = {10.5281/zenodo.17099756},
+  url          = {https://doi.org/10.5281/zenodo.17099756},
   note         = {CC-BY 4.0; pre-empirical conceptual protocol and hypothetical 6-POI verification trace}
 }

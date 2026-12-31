@@ -2,7 +2,7 @@
 
 **Companion file to:** *Culturally Contextualized Intelligent Matching (CCIM): An ACUX-Based Framework for Adaptive Heritage Recommendations and User Experience Evaluation*  
 **Authors:** Fotios Pastrakis, Markos Konstantakis, George Caridakis (Department of Cultural Technology and Communication, University of the Aegean, 81100 Mytilene, Greece)  
-**Archive & License:** Zenodo (`https://doi.org/[INSERT ZENODO DOI]`), licensed under Creative Commons Attribution 4.0 International (`CC-BY 4.0`).  
+**Archive & License:** Zenodo (`https://doi.org/10.5281/zenodo.17099756`), licensed under Creative Commons Attribution 4.0 International (`CC-BY 4.0`).  
 **Methodological Status:** Strictly conceptual, pre-empirical design-and-evaluation specification. **Zero human-subject empirical data were collected or analyzed.** All numerical examples (`S1.3`, `ccim_poi_tags_hypothetical.csv`, `ccim_worked_trace_hypothetical.json`) are strictly hypothetical and illustrative to verify deterministic mathematical consistency.
 
 ---

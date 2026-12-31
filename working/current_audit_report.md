@@ -9,8 +9,8 @@
 
 ## 1. Word Count Summary (JCAA Hard Cap: 5,000 words)
 
-- **Exact total word count (`WORD_RE`, body + references + tables):** **5,948 words** (FAIL, -948 words headroom)
-- **Estimated MS Word count (`MS_WORD_EST`, URLs counted as 1 word):** **5,783 words** (FAIL, -783 words headroom)
+- **Exact total word count (`WORD_RE`, body + references + tables):** **5,950 words** (FAIL, -950 words headroom)
+- **Estimated MS Word count (`MS_WORD_EST`, URLs counted as 1 word):** **5,779 words** (FAIL, -779 words headroom)
 - **Abstract word count (`[P007]`):** **150 words** (PASS vs. 300-word cap)
 
 | Section ID | Section | Paragraphs | Words |
@@ -36,12 +36,12 @@
 | `P129` | Acknowledgements | 2 | 35 |
 | `P060` | Conflict of interest disclosure | 2 | 20 |
 | `P062` | Funding | 2 | 14 |
-| `P102` | Data, scripts, code, and supplementary information availability | 2 | 56 |
+| `P102` | Data, scripts, code, and supplementary information availability | 2 | 57 |
 | `P104` | Declaration of Generative AI Use | 2 | 85 |
-| `P064` | References | 28 | 974 |
+| `P064` | References | 28 | 975 |
 | Table | Table 1 (6 rows) | — | 337 |
 | Table | Table 2 (9 rows) | — | 60 |
-| **Total** | **Complete Manuscript** | **106** | **5948** |
+| **Total** | **Complete Manuscript** | **106** | **5950** |
 
 ---
 
