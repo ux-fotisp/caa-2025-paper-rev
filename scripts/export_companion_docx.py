@@ -29,14 +29,23 @@ HEADING_RE = re.compile(r"^(#{1,3})\s+(.*)$")
 BULLET_RE = re.compile(r"^[-*]\s+(.*)$")
 NUMBERED_RE = re.compile(r"^(\d+\.)\s+(.*)$")
 HR_RE = re.compile(r"^-{3,}$")
-INLINE_SPAN_RE = re.compile(r"(\*\*\*[^*\n]+?\*\*\*|\*\*[^\n]+?\*\*|\*[^*\n]+?\*|`[^`\n]+?`)")
+INLINE_SPAN_RE = re.compile(r"(\*\*\*[^*\n]+?\*\*\*|\*\*[^\n]+?\*\*|\*[^*\n]+?\*|`[^`\n]+?`|\^[^^\n]+?\^)")
 
 
-def set_run_font(run, size_pt: float, bold: bool = False, italic: bool = False, color: Optional[str] = None):
+def set_run_font(
+    run,
+    size_pt: float,
+    bold: bool = False,
+    italic: bool = False,
+    color: Optional[str] = None,
+    superscript: bool = False,
+):
     run.font.name = FONT_FAMILY
     run.font.size = Pt(size_pt)
     run.bold = bold
     run.italic = italic
+    if superscript:
+        run.font.superscript = True
     if color:
         run.font.color.rgb = RGBColor.from_string(color)
     rpr = run._r.get_or_add_rPr()
@@ -56,7 +65,7 @@ def _append_inline_runs(
     italic: bool = False,
     color: Optional[str] = None,
 ):
-    """Recursively render ***bold-italic***, **bold**, *italic*, and `code` spans cleanly."""
+    """Recursively render ***bold-italic***, **bold**, *italic*, `code`, and ^superscript^ spans cleanly."""
     # Unwrap markdown links [label](url) -> label
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
     # Strip any unbalanced outer backticks only after parsing valid spans
@@ -74,6 +83,11 @@ def _append_inline_runs(
             _append_inline_runs(paragraph, tok[2:-2], size_pt, bold=True, italic=italic, color=color)
         elif tok.startswith("*") and tok.endswith("*") and len(tok) > 2:
             _append_inline_runs(paragraph, tok[1:-1], size_pt, bold=bold, italic=True, color=color)
+        elif tok.startswith("^") and tok.endswith("^") and len(tok) > 2:
+            inner = tok[1:-1].replace("`", "")
+            if inner:
+                run = paragraph.add_run(inner)
+                set_run_font(run, size_pt, bold=bold, italic=italic, color=color, superscript=True)
         elif tok.startswith("`") and tok.endswith("`") and len(tok) > 2:
             # Render code spans cleanly as Roboto (stripping backtick delimiters)
             inner = tok[1:-1].replace("`", "")
@@ -272,8 +286,25 @@ def export_companion_docx(md_path: Path, out_path: Path):
     while i < len(lines):
         raw = lines[i]
         stripped = raw.strip()
-        if not stripped or HR_RE.match(stripped):
+        if not stripped or HR_RE.match(stripped) or (stripped.startswith("<!--") and stripped.endswith("-->")):
             i += 1
+            continue
+
+        if stripped.startswith(">"):
+            quote_parts = [stripped.lstrip(">").strip()]
+            i += 1
+            while i < len(lines) and lines[i].strip().startswith(">"):
+                q_line = lines[i].strip().lstrip(">").strip()
+                if q_line:
+                    quote_parts.append(q_line)
+                i += 1
+            p = document.add_paragraph()
+            p.paragraph_format.left_indent = Inches(0.28)
+            p.paragraph_format.right_indent = Inches(0.20)
+            p.paragraph_format.space_before = Pt(4)
+            p.paragraph_format.space_after = Pt(6)
+            p.paragraph_format.line_spacing = 1.14
+            _append_inline_runs(p, " ".join(quote_parts), size_pt=10.0)
             continue
 
         if stripped.startswith("|") and i + 1 < len(lines) and "|" in lines[i + 1]:
@@ -342,6 +373,8 @@ def export_companion_docx(md_path: Path, out_path: Path):
                 or BULLET_RE.match(nxt)
                 or NUMBERED_RE.match(nxt)
                 or nxt.startswith("|")
+                or nxt.startswith(">")
+                or nxt.startswith("<!--")
             ):
                 break
             if raw.endswith("  "):

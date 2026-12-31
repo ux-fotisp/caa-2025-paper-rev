@@ -1,0 +1,7 @@
+poi_id,name,TR,AR,AS,NA,RS,GO,VS,LS,dominant_tag,duration_min,step_free,offline_ready,crowd_level,shelter,walk_from_E_min,walk_to_E_min,serendipitous,tier0_pass,tier1_pass,affinity_S_w0,affinity_S_w1,post_diversity_slot_w0
+P1,Shaded Artisan Workshop,0.90,0.70,0.30,0.10,0.00,0.00,0.00,0.00,TR,25,true,true,Low,shaded,6,6,false,true,true,0.6400,0.6308,1
+P2,Conservation and Masonry Terrace,0.85,0.75,0.25,0.20,0.00,0.00,0.00,0.00,TR,20,true,true,Moderate,shaded,8,8,false,true,true,0.6350,0.6337,2
+P3,Site Museum Introduction,0.80,0.45,0.50,0.10,0.00,0.00,0.00,0.00,TR,25,true,true,Moderate,indoor,4,4,false,true,true,0.5650,0.5404,4
+P4,Epigraphic Gallery,0.50,0.90,0.40,0.00,0.00,0.00,0.00,0.00,AR,20,true,true,Low,indoor,5,5,false,true,true,0.5500,0.5865,3
+P5,Monumental Agora,0.30,0.60,0.80,0.10,0.00,0.00,0.90,0.00,VS,20,true,true,High,unsheltered,6,6,false,true,false,0.4700,0.4923,excluded_tier1
+P6,Panoramic Acropolis Path,0.20,0.40,0.30,0.90,0.00,0.00,0.00,0.00,NA,30,false,true,High,unsheltered,10,10,false,false,false,0.3500,0.3635,excluded_tier0

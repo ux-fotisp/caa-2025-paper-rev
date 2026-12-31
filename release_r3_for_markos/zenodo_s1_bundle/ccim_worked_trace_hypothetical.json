@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.0.0-r3",
+  "non_empirical_disclaimer": "STRICTLY HYPOTHETICAL AND ILLUSTRATIVE SPECIFICATION TRACE. Zero human-subject empirical data were collected or analyzed. Used solely to verify deterministic internal consistency of Equations (1)-(7) in Section 9 of the companion manuscript.",
+  "companion_article": {
+    "title": "Culturally Contextualized Intelligent Matching (CCIM): An ACUX-Based Framework for Adaptive Heritage Recommendations and User Experience Evaluation",
+    "authors": [
+      "Fotios Pastrakis",
+      "Markos Konstantakis",
+      "George Caridakis"
+    ],
+    "affiliation": "Department of Cultural Technology and Communication, University of the Aegean, 81100 Mytilene, Greece",
+    "supplementary_doi_placeholder": "https://doi.org/[INSERT ZENODO DOI]",
+    "license": "CC-BY-4.0"
+  },
+  "scenario_constraints": {
+    "entrance_node": "E",
+    "closed_loop": true,
+    "T_max_min": 90,
+    "tier0_inviolable": {
+      "require_step_free": true,
+      "require_offline_ready": true
+    },
+    "tier1_relaxable_priority_order": [
+      {
+        "priority": 1,
+        "constraint": "crowd_level",
+        "max_allowed": "Moderate"
+      },
+      {
+        "priority": 2,
+        "constraint": "shelter",
+        "allowed_values": [
+          "indoor",
+          "shaded"
+        ]
+      },
+      {
+        "priority": 3,
+        "constraint": "leg_walking_time_min",
+        "max_allowed_min": 15
+      }
+    ]
+  },
+  "step_i_initialization_eq1": {
+    "likert_ratings_1_to_5": {
+      "TR": 5,
+      "AR": 4,
+      "AS": 3,
+      "NA": 2,
+      "RS": 1,
+      "GO": 1,
+      "VS": 1,
+      "LS": 1
+    },
+    "shifted_numerators_r_minus_1": {
+      "TR": 4,
+      "AR": 3,
+      "AS": 2,
+      "NA": 1,
+      "RS": 0,
+      "GO": 0,
+      "VS": 0,
+      "LS": 0
+    },
+    "shifted_denominator": 10,
+    "w0_normalized": {
+      "TR": 0.4,
+      "AR": 0.3,
+      "AS": 0.2,
+      "NA": 0.1,
+      "RS": 0.0,
+      "GO": 0.0,
+      "VS": 0.0,
+      "LS": 0.0
+    },
+    "w0_sum": 1.0,
+    "cold_start_all_ones_fallback": 0.125
+  },
+  "steps_ii_to_iv_filtering_scoring_diversity_rule3": {
+    "tier0_survivors_F0": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5"
+    ],
+    "tier1_relaxation_level_used": 0,
+    "feasible_survivors_F": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+    ],
+    "scores_S_w0": {
+      "P1": 0.64,
+      "P2": 0.635,
+      "P3": 0.565,
+      "P4": 0.55,
+      "P5": 0.47,
+      "P6": 0.35
+    },
+    "pre_diversity_rank_order": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+    ],
+    "top3_shared_dominant_persona": "TR",
+    "promoted_to_slot3": "P4",
+    "displaced_to_slot4": "P3",
+    "diversity_slot_unfilled": false,
+    "post_diversity_candidate_order": [
+      "P1",
+      "P2",
+      "P4",
+      "P3"
+    ]
+  },
+  "step_v_greedy_cumulative_route_rule4": {
+    "walking_times_min": {
+      "E-P1": 6,
+      "P1-E": 6,
+      "P1-P2": 7,
+      "P2-E": 8,
+      "P2-P4": 6,
+      "P4-E": 5,
+      "P4-P3": 3,
+      "P3-E": 4
+    },
+    "evaluations": [
+      {
+        "candidate": "P1",
+        "from_anchor": "E",
+        "T_used_before_min": 0,
+        "walk_to_candidate_min": 6,
+        "dwell_min": 25,
+        "return_to_E_min": 6,
+        "projected_closed_loop_min": 37,
+        "accepted": true,
+        "T_used_after_min": 31
+      },
+      {
+        "candidate": "P2",
+        "from_anchor": "P1",
+        "T_used_before_min": 31,
+        "walk_to_candidate_min": 7,
+        "dwell_min": 20,
+        "return_to_E_min": 8,
+        "projected_closed_loop_min": 66,
+        "accepted": true,
+        "T_used_after_min": 58
+      },
+      {
+        "candidate": "P4",
+        "from_anchor": "P2",
+        "T_used_before_min": 58,
+        "walk_to_candidate_min": 6,
+        "dwell_min": 20,
+        "return_to_E_min": 5,
+        "projected_closed_loop_min": 89,
+        "accepted": true,
+        "T_used_after_min": 84
+      },
+      {
+        "candidate": "P3",
+        "from_anchor": "P4",
+        "T_used_before_min": 84,
+        "walk_to_candidate_min": 3,
+        "dwell_min": 25,
+        "return_to_E_min": 4,
+        "projected_closed_loop_min": 116,
+        "accepted": false,
+        "T_used_after_min": 84
+      }
+    ],
+    "final_closed_loop_route": [
+      "E",
+      "P1",
+      "P2",
+      "P4",
+      "E"
+    ],
+    "final_route_total_min": 89,
+    "within_T_max": true
+  },
+  "step_vi_post_visit_refinement_rules1_and_2": {
+    "ueq_s_pragmatic_quality_PQ": 1.75,
+    "ueq_s_hedonic_quality_HQ": 1.5,
+    "pragmatic_usability_gate_triggered": false,
+    "alpha_conceptual_default": 0.1,
+    "persona_feedback_inputs": {
+      "AR": {
+        "diary_polarity_d": 1,
+        "gew_family": "Interest",
+        "gew_valence_v": 1,
+        "gew_ring_I_of_5": 5,
+        "gew_signed_intensity_g": 1.0,
+        "combined_signal_u": 1.0,
+        "delta_w_proposed": 0.1
+      },
+      "TR": {
+        "diary_polarity_d": -1,
+        "gew_family": "Disappointment",
+        "gew_valence_v": -1,
+        "gew_ring_I_of_5": 1,
+        "gew_signed_intensity_g": -0.2,
+        "combined_signal_u": -0.6,
+        "delta_w_proposed": -0.06
+      }
+    },
+    "visitor_confirmed": true,
+    "clamped_w_tilde": {
+      "AR": 0.4,
+      "TR": 0.34,
+      "AS": 0.2,
+      "NA": 0.1,
+      "RS": 0.0,
+      "GO": 0.0,
+      "VS": 0.0,
+      "LS": 0.0
+    },
+    "normalizing_sum_Z": 1.04,
+    "theoretical_lower_bound_Z_min": 0.2,
+    "w1_renormalized_4dp": {
+      "AR": 0.3846,
+      "TR": 0.3269,
+      "AS": 0.1923,
+      "NA": 0.0962,
+      "RS": 0.0,
+      "GO": 0.0,
+      "VS": 0.0,
+      "LS": 0.0
+    },
+    "w1_sum_4dp": 1.0,
+    "next_cycle_scores_4dp": {
+      "P4": 0.5865,
+      "P3": 0.5404,
+      "P4_exceeds_P3": true
+    }
+  }
+}

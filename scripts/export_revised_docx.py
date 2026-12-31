@@ -802,6 +802,16 @@ def document_ms_word_est(document: Document) -> int:
     return len(WORD_RE.findall(URL_RE.sub("URLTOKEN", "\n".join(parts))))
 
 
+def document_word_count_excl_refs(document: Document) -> int:
+    parts = []
+    for paragraph in document.paragraphs:
+        if paragraph.text.strip().lower() in {"references", "bibliography"}:
+            break
+        parts.append(paragraph.text)
+    parts.extend(cell.text for table in document.tables for row in table.rows for cell in row.cells)
+    return len(WORD_RE.findall("\n".join(parts)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -853,6 +863,11 @@ def main():
         help="destination diff summary file for --track-diff",
     )
     parser.add_argument("--max-words", type=int, default=5000, help="maximum allowed word count")
+    parser.add_argument(
+        "--exclude-references-in-cap",
+        action="store_true",
+        help="evaluate --max-words against word count excluding References (PCI rule)",
+    )
     args = parser.parse_args()
 
     if args.max_words < 1:
@@ -873,11 +888,16 @@ def main():
         document, stats = export_markdown(args.markdown, args.output, args.source_docx)
         mode_label = "fresh document build"
 
+    excl_ref_words = document_word_count_excl_refs(document)
     total_words = document_word_count(document)
     ms_words = document_ms_word_est(document)
+    gated_words = excl_ref_words if args.exclude_references_in_cap else total_words
+    gate_label = "excluding References" if args.exclude_references_in_cap else "including References"
     print(f"Exported revised manuscript to {args.output} ({mode_label})")
-    print(f"Final word count (WORD_RE): {total_words} (cap: {args.max_words})")
-    print(f"Estimated MS Word count:    {ms_words} (cap: {args.max_words})")
+    print(f"Word count excluding Refs:  {excl_ref_words} (PCI <=5,000 gate)")
+    print(f"Total word count (WORD_RE): {total_words}")
+    print(f"Estimated MS Word count:    {ms_words}")
+    print(f"Active cap check ({gate_label}): {gated_words} / {args.max_words}")
     print(f"Styles used: {', '.join(stats['styles_used'])}")
     print(f"Tables: {stats['tables']} | Embedded figures: {stats['images_embedded']} | Overridden media: {stats.get('images_replaced', 0)}")
 
@@ -887,8 +907,8 @@ def main():
         generate_diff_summary(args.baseline, args.markdown, args.diff_output)
         print(f"Wrote diff summary to {args.diff_output}")
 
-    if total_words > args.max_words:
-        print(f"Error: manuscript exceeds the {args.max_words}-word limit.", file=sys.stderr)
+    if gated_words > args.max_words:
+        print(f"Error: manuscript ({gate_label}: {gated_words}) exceeds the {args.max_words}-word limit.", file=sys.stderr)
         raise SystemExit(1)
 
 
