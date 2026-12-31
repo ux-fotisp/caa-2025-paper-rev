@@ -1,0 +1,59 @@
+# Round #3 (PCI Reformation) Staged Diff — Phase 2: Comparative Recommender Framing, Table 1 Replacement, Mandatory Footnote & Verified Comparator References
+
+## Structured Paragraph Outline
+- **`[P031]` & `[P116]`** (Section 5 context transition + 4-sentence comparator framing paragraph): Replace the obsolete content-based Table 1 callout at the end of `[P031]` with a bridge sentence on uncoupled context/persona architectures; add `[P116]` synthesizing the architectural trade-offs across `SMARTMUSEUM` (`Ruotsalo et al. 2013`), `Multimedia Visiting Path RS` (`Bartolini et al. 2016`), `Cicero` (`Sansonetti et al. 2019`), and `ACUX-R` (`Konstantakis et al. 2022b`) relative to `CCIM` and calling out `Table 1`.
+- **`[P033]`, `[P120]` & `## Table 1`** (Approved Gate 0 Decision 2 — Replace `Table 1`, keeping sequential `Table 1` and `Table 2`):
+  - Update `[P033]` caption for the 5-system, 6-column Comparative Recommender Table.
+  - Add `[P120]` mandatory footnote explaining why `ACUX-R` is entered as `Partial*` under `Persona Refinement` (manual slider adjustment with immediate POI recalculation in its Adjustment Stage vs. CCIM's closed-loop post-visit/+24h UX feedback proposals alongside slider override).
+  - Replace `## Table 1` with the 6-column comparative matrix covering `ACUX-R`, `SMARTMUSEUM`, `Multimedia Visiting Path RS`, `Cicero`, and `CCIM`.
+- **References (`[P117]`, `[P118]`, `[P119]`)**: Insert verified alphabetical JCAA Harvard entries for `Bartolini et al. (2016)` (`10.1007/s11042-014-2062-7`), `Ruotsalo et al. (2013)` (`10.1016/j.websem.2013.03.001`), and `Sansonetti et al. (2019)` (`10.1007/s11257-019-09225-8`).
+
+<<<<<<< ORIGINAL
+[P031] Recent surveys of context-aware recommender systems likewise confirm that incorporating situational inputs—such as location, remaining time, crowding, and social setting—improves personalization responsiveness across heritage venues (Casillo et al. 2023). Synthesizing item attributes with real-time context nonetheless requires socio-cultural framing to remain interpretively coherent rather than merely efficient. Building on that foundation, CCIM pairs situational constraints with weighted ACUX personas and ongoing UX feedback to balance feasibility with experiential resonance. Table 1 contrasts this approach with traditional content-based filtering.
+
+[P033] Table 1 - Comparison of Content-Based Filtering and Context-Aware with Personas
+=======
+[P031] Recent surveys of context-aware recommender systems likewise confirm that incorporating situational inputs—such as location, remaining time, crowding, and social setting—improves personalization responsiveness across heritage venues (Casillo et al. 2023). Synthesizing item attributes with real-time context nonetheless requires socio-cultural framing to remain interpretively coherent rather than merely efficient. Building on that foundation, CCIM pairs situational constraints with weighted ACUX personas and ongoing UX feedback to balance feasibility with experiential resonance. Yet deployed heritage systems rarely couple multi-profile cultural personas with cumulative route constraints and longitudinal UX evaluation in a single auditable loop.
+
+[P116] Representative heritage recommenders illustrate distinct architectural trade-offs across semantic, multimedia, social-graph, and persona-driven paradigms (Ruotsalo et al. 2013; Bartolini et al. 2016; Sansonetti et al. 2019; Konstantakis et al. 2022b). Ontology-based mobile guides such as SMARTMUSEUM (Ruotsalo et al. 2013), sensor-aware multimedia path planners (Bartolini et al. 2016), and Linked Open Data social-graph systems such as Cicero (Sansonetti et al. 2019) advance spatial, environmental, or trajectory adaptation without explicit cultural persona typologies or cross-persona diversity floors. Conversely, ACUX-R operationalizes multi-profile UNESCO-aligned cultural personas with interactive slider refinement, yet omits crowding, weather, or cumulative route-budget filters and relies on single-stage summative evaluation (Konstantakis et al. 2022b). Table 1 contrasts these four empirical baselines against CCIM's pre-empirical specification integrating eight-item ACUX profiling, tiered situational filters, a deterministic top-three diversity floor, and bounded three-stage UX feedback.
+
+[P033] Table 1 - Comparison of Representative Cultural Heritage Recommender Systems and the Proposed CCIM Framework
+
+[P120] Note: *ACUX-R is entered as Partial under Persona Refinement because its Adjustment Stage supports manual slider adjustments with immediate POI recalculation (Konstantakis et al. 2022b), whereas CCIM adds closed-loop post-visit and +24-hour UX feedback proposals alongside manual slider override.
+>>>>>>> REVISED
+
+<<<<<<< INSERT AFTER [P111]
+=======
+[P117] Bartolini, I, Moscato, V, Pensa, RG, Penta, A, Picariello, A, Sansone, C and Sapino, ML (2016) Recommending multimedia visiting paths in cultural heritage applications. *Multimedia Tools and Applications*, 75(7): 3813–3842. https://doi.org/10.1007/s11042-014-2062-7
+>>>>>>> REVISED
+
+<<<<<<< INSERT AFTER [P076]
+=======
+[P118] Ruotsalo, T, Haav, K, Stoyanov, A, Roche, S, Fani, E, Deliai, R, Mäkelä, E, Kauppinen, T and Hyvönen, E (2013) SMARTMUSEUM: A mobile recommender system for the Web of Data. *Web Semantics: Science, Services and Agents on the World Wide Web*, 20: 50–67. https://doi.org/10.1016/j.websem.2013.03.001
+>>>>>>> REVISED
+
+<<<<<<< INSERT AFTER [P077]
+=======
+[P119] Sansonetti, G, Gasparetti, F, Micarelli, A, Cena, F and Gena, C (2019) Enhancing cultural recommendations through social and linked open data. *User Modeling and User-Adapted Interaction*, 29(1): 121–159. https://doi.org/10.1007/s11257-019-09225-8
+>>>>>>> REVISED
+
+<<<<<<< ORIGINAL
+## Table 1
+
+| Aspect | Content-Based Filtering | Context-Aware with Personas |
+| --- | --- | --- |
+| Focus | Item attributes (e.g., keywords) | Situational factors + cultural profiles |
+| Example | Recommending similar artifacts | Adapting to Traditionalist's preference for authenticity |
+| Advantage | Simple matching | Intended emotional resonance |
+| Limitation | Limited use of current user state | Requires ongoing profile/context data and content curation |
+=======
+## Table 1
+
+| System / Study | Visitor Profiling | Situational Context Filters | Persona Refinement | Route Budget and Diversity | UX and Longitudinal Evaluation |
+| --- | --- | --- | --- | --- | --- |
+| ACUX-R (Konstantakis et al. 2022b) | Explicit multi-label ACUX typology (≥5 of 40 visual preference icons) | No situational crowding, weather, or time filters in ranking algorithm | Partial* | Proportional POI count allocation; no cumulative multi-stop route time budget or diversity floor | Standalone post-use 26-item UEQ and qualitative discussion |
+| SMARTMUSEUM (Ruotsalo et al. 2013) | Semantic Web ontology-based profiles bridging content descriptions and sensor inputs | On-site physical location (GPS, indoor positioning) and visitor motivation | Non-persona (ontology-level profile and query expansion) | Search-result clustering and ontology query expansion | Lab retrieval tests and field usability via modified SUS |
+| Multimedia Visiting Path RS (Bartolini et al. 2016) | Explicit questionnaires/social data and implicit viewing logs mapped to multimedia feature-space vectors | Location, route distances, weather/environment, indoor room occupancy/crowding, connectivity | Non-persona (real-time incremental feature-vector updates from viewing logs) | Pre-filtering groups across distinct POIs and post-filtering dynamic indoor/outdoor paths (no cross-persona diversity floor) | Offline MAE/RMSE vs. UPCC/IPCC baselines and NASA-TLX workload survey |
+| Cicero (Sansonetti et al. 2019) | Implicit Facebook activity mining enriched with DBpedia/Europeana LOD in a Neo4j social graph (37 categories) | 5 km radius, social friend clusters, scenario time/weather in itinerary trials (no live crowding or accessibility filters) | Non-persona (continuous social-graph updates and gradient-descent parameter tuning) | Multi-stop itineraries inferred from Foursquare trajectories (no enforced diversity floor; LOD fusion lowered diversity) | User studies (N = 50 POI, N = 40 itinerary) measuring nDCG plus single-stage Likert accuracy, novelty, serendipity, diversity |
+| CCIM (Proposed, this study) | Explicit 8-item 5-point ACUX Likert self-identification normalized to multi-profile weights (uniform 1/8 fallback) | Tiered hard filters (Tier-0 accessibility, cumulative time budget T_max, offline readiness; Tier-1 crowding, shelter, walking leg) | Closed-loop (proposed): bounded Δw in [−0.10, +0.10] from post-visit/+24h UX feedback, clamped, re-normalized, user-confirmed, plus manual slider override | Greedy cumulative multi-stop route budget and deterministic top-3 diversity floor with ordered fallback rules | Yes (3-stage, pre-empirical): pre-visit ACUX and micro-diary; post-visit and +24h UEQ-S, micro-diaries, and optional standard 20-family GEW |
+>>>>>>> REVISED

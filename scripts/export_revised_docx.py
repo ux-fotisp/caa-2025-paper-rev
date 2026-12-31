@@ -666,6 +666,11 @@ def export_from_template(
                 t_pPr, t_rPr = proto_end_h1
             elif NUMBERED_H1_RE.match(rev_clean) and not rev_clean.endswith(".") and len(rev_clean) < 160:
                 t_pPr, t_rPr = proto_h1
+            elif rev_clean.lower().startswith(("note:", "*note", "*acux-r")):
+                note_pPr = deepcopy(proto_body[0]) if proto_body[0] is not None else OxmlElement("w:pPr")
+                for ind in list(note_pPr.findall(qn("w:ind"))):
+                    note_pPr.remove(ind)
+                t_pPr, t_rPr = note_pPr, proto_fig_cap[1]
             else:
                 t_pPr, t_rPr = proto_body
 
@@ -673,7 +678,12 @@ def export_from_template(
             if t_pPr is not None:
                 new_p.append(deepcopy(t_pPr))
             _populate_p_runs(new_p, rev_text, t_rPr, preserve_step_bold=False)
-            last_anchor_el.addnext(new_p)
+            # If anchored to a Table N caption whose immediate next XML sibling is <w:tbl>, place below <w:tbl>
+            nxt_el = last_anchor_el.getnext()
+            if nxt_el is not None and nxt_el.tag == qn("w:tbl"):
+                nxt_el.addnext(new_p)
+            else:
+                last_anchor_el.addnext(new_p)
             last_anchor_el = new_p
             last_anchor_rpr = t_rPr
 
@@ -695,15 +705,71 @@ def export_from_template(
             headers, rows = trailing_tables[t_idx]
             clean_rows = [r for r in rows if any(c.strip() for c in r)]
             target_matrix = [headers] + clean_rows
+            target_cols = max(1, len(headers))
+
+            # Resize table grid & row cell counts dynamically if column count changed (e.g., 3 -> 6 cols)
+            tbl_el = table._tbl
+            tbl_grid = tbl_el.find(qn("w:tblGrid"))
+            orig_grid_cols = tbl_grid.findall(qn("w:gridCol")) if tbl_grid is not None else []
+            if tbl_grid is not None and len(orig_grid_cols) != target_cols:
+                total_dxa = sum(int(gc.get(qn("w:w")) or 0) for gc in orig_grid_cols) or 9090
+                if target_cols == 6:
+                    col_widths = [1320, 1590, 1590, 1410, 1590, 1590]
+                else:
+                    base_w = total_dxa // target_cols
+                    col_widths = [base_w] * target_cols
+                    col_widths[-1] += total_dxa - sum(col_widths)
+                for child in list(tbl_grid):
+                    tbl_grid.remove(child)
+                for w_val in col_widths:
+                    gc = OxmlElement("w:gridCol")
+                    gc.set(qn("w:w"), str(w_val))
+                    tbl_grid.append(gc)
+            else:
+                col_widths = [int(gc.get(qn("w:w")) or 0) for gc in orig_grid_cols]
+
             for r_i, target_row in enumerate(target_matrix):
                 if r_i >= len(table.rows):
                     # Clone last row XML if extra rows are ever added
                     new_tr = deepcopy(table.rows[-1]._tr)
                     table._tbl.append(new_tr)
+                tr_el = table.rows[r_i]._tr
+                tcs = tr_el.findall(qn("w:tc"))
+                while len(tcs) < target_cols and tcs:
+                    tr_el.append(deepcopy(tcs[-1]))
+                    tcs = tr_el.findall(qn("w:tc"))
+                while len(tcs) > target_cols:
+                    tr_el.remove(tcs[-1])
+                    tcs = tr_el.findall(qn("w:tc"))
+                if len(col_widths) == target_cols:
+                    for col_i, tc in enumerate(tcs):
+                        tc_pr = tc.find(qn("w:tcPr"))
+                        if tc_pr is None:
+                            tc_pr = OxmlElement("w:tcPr")
+                            tc.insert(0, tc_pr)
+                        for old_w in list(tc_pr.findall(qn("w:tcW"))):
+                            tc_pr.remove(old_w)
+                        tc_w = OxmlElement("w:tcW")
+                        tc_w.set(qn("w:w"), str(col_widths[col_i]))
+                        tc_w.set(qn("w:type"), "dxa")
+                        tc_pr.insert(0, tc_w)
+
                 doc_row = table.rows[r_i]
                 for c_i, val in enumerate(target_row):
                     if c_i < len(doc_row.cells):
                         _update_cell_in_place(doc_row.cells[c_i], val)
+                        if target_cols >= 5:
+                            for r_el in doc_row.cells[c_i]._tc.iter(qn("w:r")):
+                                rpr = r_el.find(qn("w:rPr"))
+                                if rpr is None:
+                                    rpr = OxmlElement("w:rPr")
+                                    r_el.insert(0, rpr)
+                                for sz_tag in ("w:sz", "w:szCs"):
+                                    for old_sz in list(rpr.findall(qn(sz_tag))):
+                                        rpr.remove(old_sz)
+                                    sz_el = OxmlElement(sz_tag)
+                                    sz_el.set(qn("w:val"), "17")
+                                    rpr.append(sz_el)
             # Remove any excess rows if revised table shrunk
             while len(table.rows) > len(target_matrix):
                 table.rows[-1]._tr.getparent().remove(table.rows[-1]._tr)

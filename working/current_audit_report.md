@@ -2,15 +2,15 @@
 
 - **Source mirror:** `working/manuscript_revised.md`
 - **Source DOCX checked for strikethrough:** `inputs/original_submitted.docx`
-- **Total paragraphs indexed:** 100 (`[P001]`–`[P107]`)
+- **Total paragraphs indexed:** 105 (`[P001]`–`[P107]`)
 - **Total tables:** 2
 
 ---
 
 ## 1. Word Count Summary (JCAA Hard Cap: 5,000 words)
 
-- **Exact total word count (`WORD_RE`, body + references + tables):** **5,347 words** (FAIL, -347 words headroom)
-- **Estimated MS Word count (`MS_WORD_EST`, URLs counted as 1 word):** **5,201 words** (FAIL, -201 words headroom)
+- **Exact total word count (`WORD_RE`, body + references + tables):** **5,954 words** (FAIL, -954 words headroom)
+- **Estimated MS Word count (`MS_WORD_EST`, URLs counted as 1 word):** **5,789 words** (FAIL, -789 words headroom)
 - **Abstract word count (`[P007]`):** **170 words** (PASS vs. 300-word cap)
 
 | Section ID | Section | Paragraphs | Words |
@@ -22,7 +22,7 @@
 | `P018` | 2.1 Theoretical Contribution and Scope | 3 | 201 |
 | `P108` | 3. Materials and Methods | 3 | 263 |
 | `P021` | 4. Cultural User Experience (CUX) and User-Profiling Foundations | 6 | 441 |
-| `P028` | 5. User Personas and Context in Intelligent Matching | 5 | 309 |
+| `P028` | 5. User Personas and Context in Intelligent Matching | 7 | 498 |
 | `P034` | 6. Emotion Modeling: The Geneva Emotion Wheel as an Optional Extension | 4 | 257 |
 | `P039` | 7. ACUX Persona Profiling – Traditionalist Walk-Through | 5 | 231 |
 | `P044` | 8. Integrating UEQ-S and Micro-Diary Evaluation | 5 | 285 |
@@ -35,10 +35,10 @@
 | `P062` | Funding | 2 | 14 |
 | `P102` | Data Accessibility Statement | 2 | 45 |
 | `P104` | Declaration of Generative AI Use | 2 | 85 |
-| `P064` | References | 25 | 847 |
-| Table | Table 1 (5 rows) | — | 47 |
+| `P064` | References | 28 | 975 |
+| Table | Table 1 (6 rows) | — | 337 |
 | Table | Table 2 (9 rows) | — | 60 |
-| **Total** | **Complete Manuscript** | **100** | **5347** |
+| **Total** | **Complete Manuscript** | **105** | **5954** |
 
 ---
 
@@ -96,8 +96,8 @@
 
 ## 4. In-Text Citations vs. Reference List Cross-Check
 
-- **Total in-text citation instances extracted:** 92
-- **Total entries in References section (`[P065]`–`[P092]`):** 24
+- **Total in-text citation instances extracted:** 101
+- **Total entries in References section (`[P065]`–`[P092]`):** 27
 - **Missing from Reference list:** **0** unique works (0 in-text instances)
 - **Unused Reference list entries:** **0**
 - **Author/et al. mismatches:** **0** instances
