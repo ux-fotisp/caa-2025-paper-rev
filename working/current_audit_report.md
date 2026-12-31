@@ -2,15 +2,15 @@
 
 - **Source mirror:** `working/manuscript_revised.md`
 - **Source DOCX checked for strikethrough:** `inputs/original_submitted.docx`
-- **Total paragraphs indexed:** 105 (`[P001]`–`[P107]`)
+- **Total paragraphs indexed:** 111 (`[P001]`–`[P107]`)
 - **Total tables:** 2
 
 ---
 
 ## 1. Word Count Summary (JCAA Hard Cap: 5,000 words)
 
-- **Exact total word count (`WORD_RE`, body + references + tables):** **5,954 words** (FAIL, -954 words headroom)
-- **Estimated MS Word count (`MS_WORD_EST`, URLs counted as 1 word):** **5,789 words** (FAIL, -789 words headroom)
+- **Exact total word count (`WORD_RE`, body + references + tables):** **6,741 words** (FAIL, -1,741 words headroom)
+- **Estimated MS Word count (`MS_WORD_EST`, URLs counted as 1 word):** **6,576 words** (FAIL, -1,576 words headroom)
 - **Abstract word count (`[P007]`):** **170 words** (PASS vs. 300-word cap)
 
 | Section ID | Section | Paragraphs | Words |
@@ -26,7 +26,9 @@
 | `P034` | 6. Emotion Modeling: The Geneva Emotion Wheel as an Optional Extension | 4 | 257 |
 | `P039` | 7. ACUX Persona Profiling – Traditionalist Walk-Through | 5 | 231 |
 | `P044` | 8. Integrating UEQ-S and Micro-Diary Evaluation | 5 | 285 |
-| `P050` | 9. The CCIM Design-and-Evaluation Framework | 9 | 716 |
+| `P050` | 9. The CCIM Design-and-Evaluation Framework | 7 | 522 |
+| `P121` | 9.1 Formal Deterministic Matching and Refinement Rules | 5 | 523 |
+| `P126` | 9.2 Hypothetical Six-POI Archaeological Park Worked Example | 3 | 458 |
 | `P058` | 10. Discussion, Limitations, and Conclusion | 1 | 5 |
 | `P097` | 10.1 Deployment Contexts and Archaeological Operational Fit | 2 | 121 |
 | `P098` | 10.2 Ethical Governance, Privacy, and Fairness | 3 | 251 |
@@ -38,13 +40,13 @@
 | `P064` | References | 28 | 975 |
 | Table | Table 1 (6 rows) | — | 337 |
 | Table | Table 2 (9 rows) | — | 60 |
-| **Total** | **Complete Manuscript** | **105** | **5954** |
+| **Total** | **Complete Manuscript** | **111** | **6741** |
 
 ---
 
 ## 2. Section Headings & Character Length Audit (JCAA Cap: < 75 characters)
 
-- **Total section headings detected:** 20
+- **Total section headings detected:** 22
 - **Headings >= 75 characters (FAIL):** **0**
 - **Note:** In `inputs/original_submitted.docx`, all paragraphs use the `normal` style (headings are styled via manual bold/font size rather than Word Heading styles), so `extract_docx.py` did not prefix them with `#`.
 
@@ -61,6 +63,8 @@
 | `[P039]` | 7. ACUX Persona Profiling – Traditionalist Walk-Through | 55 | 52 | OK |
 | `[P044]` | 8. Integrating UEQ-S and Micro-Diary Evaluation | 47 | 44 | OK |
 | `[P050]` | 9. The CCIM Design-and-Evaluation Framework | 43 | 40 | OK |
+| `[P121]` | 9.1 Formal Deterministic Matching and Refinement Rules | 54 | 50 | OK |
+| `[P126]` | 9.2 Hypothetical Six-POI Archaeological Park Worked Example | 59 | 55 | OK |
 | `[P058]` | 10. Discussion, Limitations, and Conclusion | 43 | 39 | OK |
 | `[P097]` | 10.1 Deployment Contexts and Archaeological Operational Fit | 59 | 54 | OK |
 | `[P098]` | 10.2 Ethical Governance, Privacy, and Fairness | 46 | 41 | OK |
